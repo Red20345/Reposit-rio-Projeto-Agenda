@@ -1,0 +1,60 @@
+<%- include('header') %>
+
+<div class="flash-messages">
+    <% if (typeof errors !== 'undefined' && errors.length > 0) { %>
+        <% errors.forEach(error => { %>
+            <div class="flash-message flash-error"><%= error %></div>
+        <% }) %>
+    <% } %>
+    <% if (typeof success !== 'undefined' && success.length > 0) { %>
+        <% success.forEach(msg => { %>
+            <div class="flash-message flash-success"><%= msg %></div>
+        <% }) %>
+    <% } %>
+</div>
+
+<div style="
+    max-width: 500px;
+    margin: 0 auto;
+">
+    <h1 style="
+        font-size: 32px;
+        margin-bottom: 10px;
+        text-align: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    ">Login</h1>
+    <p style="text-align: center; color: #6b7280; margin-bottom: 30px;">
+        Entre com sua conta para acessar o sistema
+    </p>
+
+    <form action="/login" method="POST">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required placeholder="seu@email.com">
+        </div>
+
+        <div class="form-group">
+            <label for="senha">Senha</label>
+            <input type="password" id="senha" name="senha" required placeholder="Digite sua senha">
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+            Entrar
+        </button>
+    </form>
+
+    <div style="text-align: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid #e5e7eb;">
+        <p style="color: #6b7280;">
+            Não tem uma conta? 
+            <a href="/registro" style="color: #667eea; text-decoration: none; font-weight: 600;">
+                Cadastre-se
+            </a>
+        </p>
+    </div>
+</div>
+
+<%- include('footer') %>

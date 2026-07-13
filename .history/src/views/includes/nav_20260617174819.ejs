@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Navbar Simples</title>
+    <!-- Bootstrap 4 CSS -->
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+    <style>
+      /* Reset */
+      body {
+        background: #f0f2f5;
+        font-family: Arial, sans-serif;
+      }
+
+      /* Navbar simples e moderno */
+      .navbar-simples {
+        background: #ffffff !important;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+        padding: 0.8rem 1.5rem;
+      }
+
+      .navbar-simples .navbar-brand {
+        font-weight: 700;
+        color: #2d3436 !important;
+        font-size: 1.4rem;
+      }
+
+      .navbar-simples .navbar-brand span {
+        color: #0984e3;
+      }
+
+      .navbar-simples .nav-link {
+        color: #636e72 !important;
+        font-weight: 500;
+        padding: 0.5rem 1.2rem !important;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        margin: 0 0.1rem;
+      }
+
+      .navbar-simples .nav-link:hover {
+        background: #f0f2f5;
+        color: #2d3436 !important;
+      }
+
+      .navbar-simples .nav-link.active {
+        background: #0984e3;
+        color: #fff !important;
+      }
+
+      .navbar-simples .btn {
+        border-radius: 8px;
+        padding: 0.5rem 1.5rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .navbar-simples .btn-outline-primary {
+        border-color: #0984e3;
+        color: #0984e3;
+      }
+
+      .navbar-simples .btn-outline-primary:hover {
+        background: #0984e3;
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(9, 132, 227, 0.3);
+      }
+
+      /* Ajuste mobile */
+      @media (max-width: 991px) {
+        .navbar-simples .nav-link {
+          padding: 0.6rem 1rem !important;
+        }
+
+        .navbar-simples .btn {
+          width: 100%;
+          margin-top: 0.5rem;
+        }
+      }
+
+      /* Conteúdo exemplo */
+      .content {
+        margin-top: 100px;
+        text-align: center;
+        padding: 40px 20px;
+      }
+      .content h1 {
+        color: #2d3436;
+        font-size: 2.5rem;
+      }
+      .content p {
+        color: #636e72;
+        font-size: 1.2rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR SIMPLES -->
+    <nav class="navbar navbar-expand-lg navbar-simples fixed-top">
+      <div class="container">
+        <!-- Logo -->
+        <a class="navbar-brand" href="#"> Meu<span>Site</span> </a>
+
+        <!-- Botão mobile -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-toggle="collapse"
+          data-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Menu -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav mr-auto">
+            <li class="nav-item active">
+              <a class="nav-link active" href="#">Início</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Sobre</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Serviços</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Contato</a>
+            </li>
+          </ul>
+
+          <!-- Botão -->
+          <button class="btn btn-outline-primary">Entrar</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Conteúdo -->
+    <div class="content">
+      <div class="container">
+        <h1>Navbar Simples e Moderno</h1>
+        <p>Design limpo, responsivo e fácil de usar</p>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  </body>
+</html>

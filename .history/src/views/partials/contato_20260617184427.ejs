@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <%- include('partials/head.ejs', { titulo: 'Contatos' }) %>
+</head>
+<body>
+  <%- include('partials/nav.ejs', { currentPage: 'contatos' }) %>
+
+  <div class="content">
+    <h1>📇 Contatos</h1>
+    <p class="subtitle">Gerencie sua lista de contatos</p>
+
+    <div class="cards-grid">
+      <div class="card-item">
+        <i class="fas fa-user-plus"></i>
+        <h3>Adicionar Contato</h3>
+        <p>Cadastre novos contatos</p>
+      </div>
+      <div class="card-item">
+        <i class="fas fa-user-friends"></i>
+        <h3>Lista de Contatos</h3>
+        <p>Visualize todos os contatos</p>
+      </div>
+      <div class="card-item">
+        <i class="fas fa-search"></i>
+        <h3>Buscar Contato</h3>
+        <p>Encontre contatos rapidamente</p>
+      </div>
+      <div class="card-item">
+        <i class="fas fa-file-export"></i>
+        <h3>Exportar</h3>
+        <p>Exporte sua lista de contatos</p>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-floating" aria-label="Adicionar contato">
+    <i class="fas fa-user-plus"></i>
+  </button>
+
+  <%- include('partials/footer.ejs') %>
+</body>
+</html>

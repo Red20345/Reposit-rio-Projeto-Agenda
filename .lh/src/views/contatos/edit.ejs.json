@@ -1,0 +1,18 @@
+{
+    "sourceFile": "src/views/contatos/edit.ejs",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1782246372295,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1782246372295,
+            "name": "Commit-0",
+            "content": "<%- include('../header') %>\n\n<div class=\"flash-messages\">\n    <% if (typeof errors !== 'undefined' && errors.length > 0) { %>\n        <% errors.forEach(error => { %>\n            <div class=\"flash-message flash-error\"><%= error %></div>\n        <% }) %>\n    <% } %>\n    <% if (typeof success !== 'undefined' && success.length > 0) { %>\n        <% success.forEach(msg => { %>\n            <div class=\"flash-message flash-success\"><%= msg %></div>\n        <% }) %>\n    <% } %>\n</div>\n\n<div style=\"max-width: 600px; margin: 0 auto;\">\n    <h1 style=\"\n        font-size: 28px;\n        margin-bottom: 30px;\n        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);\n        -webkit-background-clip: text;\n        -webkit-text-fill-color: transparent;\n    \"><%= titulo %></h1>\n\n    <form action=\"/contatos/edit/<%= contato._id %>\" method=\"POST\">\n        <input type=\"hidden\" name=\"_csrf\" value=\"<%= csrfToken %>\">\n        \n        <div class=\"form-group\">\n            <label for=\"nome\">Nome *</label>\n            <input type=\"text\" id=\"nome\" name=\"nome\" required value=\"<%= contato.nome %>\">\n        </div>\n        \n        <div class=\"form-group\">\n            <label for=\"sobrenome\">Sobrenome</label>\n            <input type=\"text\" id=\"sobrenome\" name=\"sobrenome\" value=\"<%= contato.sobrenome || '' %>\">\n        </div>\n        \n        <div class=\"form-group\">\n            <label for=\"email\">Email</label>\n            <input type=\"email\" id=\"email\" name=\"email\" value=\"<%= contato.email || '' %>\">\n        </div>\n        \n        <div class=\"form-group\">\n            <label for=\"telefone\">Telefone</label>\n            <input type=\"tel\" id=\"telefone\" name=\"telefone\" value=\"<%= contato.telefone || '' %>\">\n        </div>\n        \n        <div class=\"form-group\">\n            <label for=\"endereco\">Endereço</label>\n            <input type=\"text\" id=\"endereco\" name=\"endereco\" value=\"<%= contato.endereco || '' %>\">\n        </div>\n        \n        <div style=\"display: flex; gap: 15px; margin-top: 20px;\">\n            <button type=\"submit\" class=\"btn btn-primary\" style=\"flex: 1;\">\n                💾 Atualizar Contato\n            </button>\n            <a href=\"/contatos\" class=\"btn btn-secondary\" style=\"flex: 1; text-align: center;\">\n                ↩️ Cancelar\n            </a>\n        </div>\n    </form>\n\n    <div style=\"margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb;\">\n        <small style=\"color: #6b7280;\">\n            Criado em: <%= contato.createdAt.toLocaleDateString('pt-BR') %> às <%= contato.createdAt.toLocaleTimeString('pt-BR') %>\n        </small><br>\n        <small style=\"color: #6b7280;\">\n            Última atualização: <%= contato.updatedAt.toLocaleDateString('pt-BR') %> às <%= contato.updatedAt.toLocaleTimeString('pt-BR') %>\n        </small>\n    </div>\n</div>\n\n<%- include('../footer') %>"
+        }
+    ]
+}

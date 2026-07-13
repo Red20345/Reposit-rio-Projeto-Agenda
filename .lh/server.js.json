@@ -1,0 +1,26 @@
+{
+    "sourceFile": "server.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 2,
+            "patches": [
+                {
+                    "date": 1780604043390,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1780604083960,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -2,9 +2,9 @@\n \n const express = require('express');\n const app = express();\n const mongoose = require('mongoose');\n-const dns = from \"dns\";\n+const dns = from \"dns\"\n \n dns.setServers([\"1.1.1.1\"]);\n \n mongoose.connect(process.env.CONNECTIONSTRING, { useNewUrlParser: true, useUnifiedTopology: true })\n"
+                },
+                {
+                    "date": 1780604100328,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -2,9 +2,9 @@\n \n const express = require('express');\n const app = express();\n const mongoose = require('mongoose');\n-const dns = from \"dns\"\n+const dns = from \"dns\";\n \n dns.setServers([\"1.1.1.1\"]);\n \n mongoose.connect(process.env.CONNECTIONSTRING, { useNewUrlParser: true, useUnifiedTopology: true })\n"
+                }
+            ],
+            "date": 1780604043390,
+            "name": "Commit-0",
+            "content": "require('dotenv').config();\n\nconst express = require('express');\nconst app = express();\nconst mongoose = require('mongoose');\nconst dns from \"dns\";\n\ndns.setServers([\"1.1.1.1\"]);\n\nmongoose.connect(process.env.CONNECTIONSTRING, { useNewUrlParser: true, useUnifiedTopology: true })\n  .then(() => {\n    app.emit('pronto');\n  })\n  .catch(e => console.log(e));\n\nconst session = require('express-session');\nconst MongoStore = require('connect-mongo');\nconst flash = require('connect-flash');\n\nconst routes = require('./routes');\nconst path = require('path');\nconst { middlewareGlobal } = require('./src/middlewares/middleware');\n\napp.use(express.urlencoded({ extended: true }));\n\napp.use(express.static(path.resolve(__dirname, 'public')));\n\nconst sessionOptions = session({\n  secret: 'akasdfj0út23453456+54qt23qv  qwf qwer qwer qewr asdasdasda a6()',\n  store: MongoStore.create({ mongoUrl: process.env.CONNECTIONSTRING }),\n  resave: false,\n  saveUninitialized: false,\n  cookie: {\n    maxAge: 1000 * 60 * 60 * 24 * 7,\n    httpOnly: true\n  }\n});\napp.use(sessionOptions);\napp.use(flash());\n\napp.set('views', path.resolve(__dirname, 'src', 'views'));\napp.set('view engine', 'ejs');\n\n// Nossos próprios middlewares\napp.use(middlewareGlobal);\napp.use(routes);\n\napp.on('pronto', () => {\n  app.listen(3000, () => {\n    console.log('Acessar http://localhost:3000');\n    console.log('Servidor executando na porta 3000');\n  });\n});\n"
+        }
+    ]
+}

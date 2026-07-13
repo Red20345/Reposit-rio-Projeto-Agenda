@@ -1,0 +1,26 @@
+{
+    "sourceFile": "src/views/contato.ejs",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 2,
+            "patches": [
+                {
+                    "date": 1780948879277,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1780949051364,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,73 +1,11 @@\n-<!DOCTYPE html>\n-<html lang=\"pt-br\">\n-  <head>\n-    <meta charset=\"UTF-8\" />\n-    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n-    <title><%= titulo %></title>\n-    <style>\n-      * {\n-        margin: 0;\n-        padding: 0;\n-        box-sizing: border-box;\n-      }\n+<% Controle de fluxo (if, for...) %>\n+<%= Imprime escapando caracteres %>\n+<%- Imprime sem escapar caracteres %>\n+<%# Comentário %>\n+<%- include('CAMINHO/ARQUIVO'); %>\n \n-      body {\n-        font-family: Arial, sans-serif;\n-        background-color: #f4f4f4;\n-      }\n-\n-      .container {\n-        max-width: 600px;\n-        margin: 50px auto;\n-        padding: 30px;\n-        background-color: white;\n-        border-radius: 8px;\n-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\n-      }\n-\n-      h1 {\n-        color: #333;\n-        margin-bottom: 20px;\n-        text-align: center;\n-      }\n-\n-      .info {\n-        text-align: center;\n-        margin: 30px 0;\n-        padding: 20px;\n-        background-color: #f9f9f9;\n-        border-radius: 5px;\n-      }\n-\n-      .nav {\n-        text-align: center;\n-        margin-top: 20px;\n-      }\n-\n-      .nav a {\n-        color: #007bff;\n-        text-decoration: none;\n-      }\n-\n-      .nav a:hover {\n-        text-decoration: underline;\n-      }\n-    </style>\n-  </head>\n-  <body>\n-    <section class=\"container\">\n-      <h1><%= umaVariavelLocal %></h1>\n-      <h2><%= titulo %></h2>\n-\n-      <div class=\"info\">\n-        <p><%= mensagem %></p>\n-        <p>Email: contato@exemplo.com</p>\n-        <p>Telefone: (11) 99999-9999</p>\n-      </div>\n-\n-      <div class=\"nav\">\n-        <a href=\"/\">Voltar para Home</a>\n-      </div>\n-    </section>\n-  </body>\n-</html>\n+<% if (algumacoisa) { %>\n+  <%= exibe alguma coisa %>\n+<% } else { %>\n+  <%= exibe outra coisa %>\n+<% } %>\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1780949369030,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,11 +0,0 @@\n-<% Controle de fluxo (if, for...) %>\n-<%= Imprime escapando caracteres %>\n-<%- Imprime sem escapar caracteres %>\n-<%# Comentário %>\n-<%- include('CAMINHO/ARQUIVO'); %>\n-\n-<% if (algumacoisa) { %>\n-  <%= exibe alguma coisa %>\n-<% } else { %>\n-  <%= exibe outra coisa %>\n-<% } %>\n\\ No newline at end of file\n"
+                }
+            ],
+            "date": 1780948879277,
+            "name": "Commit-0",
+            "content": "<!DOCTYPE html>\n<html lang=\"pt-br\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title><%= titulo %></title>\n    <style>\n        * {\n            margin: 0;\n            padding: 0;\n            box-sizing: border-box;\n        }\n        \n        body {\n            font-family: Arial, sans-serif;\n            background-color: #f4f4f4;\n        }\n        \n        .container {\n            max-width: 600px;\n            margin: 50px auto;\n            padding: 30px;\n            background-color: white;\n            border-radius: 8px;\n            box-shadow: 0 0 10px rgba(0,0,0,0.1);\n        }\n        \n        h1 {\n            color: #333;\n            margin-bottom: 20px;\n            text-align: center;\n        }\n        \n        .info {\n            text-align: center;\n            margin: 30px 0;\n            padding: 20px;\n            background-color: #f9f9f9;\n            border-radius: 5px;\n        }\n        \n        .nav {\n            text-align: center;\n            margin-top: 20px;\n        }\n        \n        .nav a {\n            color: #007bff;\n            text-decoration: none;\n        }\n        \n        .nav a:hover {\n            text-decoration: underline;\n        }\n    </style>\n</head>\n<body>\n    <section class=\"container\">\n        <h1><%= umaVariavelLocal %></h1>\n        <h2><%= titulo %></h2>\n        \n        <div class=\"info\">\n            <p><%= mensagem %></p>\n            <p>Email: contato@exemplo.com</p>\n            <p>Telefone: (11) 99999-9999</p>\n        </div>\n        \n        <div class=\"nav\">\n            <a href=\"/\">Voltar para Home</a>\n        </div>\n    </section>\n</body>\n</html>"
+        }
+    ]
+}

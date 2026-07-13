@@ -1,0 +1,18 @@
+{
+    "sourceFile": "src/views/contatos/create.ejs",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1782246358896,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1782246358896,
+            "name": "Commit-0",
+            "content": "<%- include('../header') %>\n\n<div class=\"flash-messages\">\n    <% if (typeof errors !== 'undefined' && errors.length > 0) { %>\n        <% errors.forEach(error => { %>\n            <div class=\"flash-message flash-error\"><%= error %></div>\n        <% }) %>\n    <% } %>\n    <% if (typeof success !== 'undefined' && success.length > 0) { %>\n        <% success.forEach(msg => { %>\n            <div class=\"flash-message flash-success\"><%= msg %></div>\n        <% }) %>\n    <% } %>\n</div>\n\n<div style=\"max-width: 600px; margin: 0 auto;\">\n    <h1 style=\"\n        font-size: 28px;\n        margin-bottom: 30px;\n        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);\n        -webkit-background-clip: text;\n        -webkit-text-fill-color: transparent;\n    \"><%= titulo %></h1>\n\n    <form action=\"/contatos/create\" method=\"POST\">\n        <input type=\"hidden\" name=\"_csrf\" value=\"<%= csrfToken %>\">\n        \n        <div class=\"form-group\">\n            <label for=\"nome\">Nome *</label>\n            <input type=\"text\" id=\"nome\" name=\"nome\" required placeholder=\"Nome do contato\">\n        </div>\n        \n        <div class=\"form-group\">\n            <label for=\"sobrenome\">Sobrenome</label>\n            <input type=\"text\" id=\"sobrenome\" name=\"sobrenome\" placeholder=\"Sobrenome\">\n        </div>\n        \n        <div class=\"form-group\">\n            <label for=\"email\">Email</label>\n            <input type=\"email\" id=\"email\" name=\"email\" placeholder=\"email@exemplo.com\">\n        </div>\n        \n        <div class=\"form-group\">\n            <label for=\"telefone\">Telefone</label>\n            <input type=\"tel\" id=\"telefone\" name=\"telefone\" placeholder=\"(11) 99999-9999\">\n        </div>\n        \n        <div class=\"form-group\">\n            <label for=\"endereco\">Endereço</label>\n            <input type=\"text\" id=\"endereco\" name=\"endereco\" placeholder=\"Rua, número, bairro, cidade\">\n        </div>\n        \n        <div style=\"display: flex; gap: 15px; margin-top: 20px;\">\n            <button type=\"submit\" class=\"btn btn-primary\" style=\"flex: 1;\">\n                💾 Salvar Contato\n            </button>\n            <a href=\"/contatos\" class=\"btn btn-secondary\" style=\"flex: 1; text-align: center;\">\n                ↩️ Cancelar\n            </a>\n        </div>\n    </form>\n</div>\n\n<%- include('../footer') %>"
+        }
+    ]
+}

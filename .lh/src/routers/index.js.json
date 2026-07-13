@@ -1,0 +1,18 @@
+{
+    "sourceFile": "src/routers/index.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1782244284421,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1782244284421,
+            "name": "Commit-0",
+            "content": "const express = require(\"express\");\nconst router = express.Router();\nconst { requireAuth } = require(\"../middlewares/auth\");\n\n// Importando as rotas\nconst homeRoutes = require(\"./homeRoutes\");\nconst authRoutes = require(\"./authRoutes\");\nconst contatoRoutes = require(\"./contatoRoutes\");\nconst contatoCrudRoutes = require(\"./contatoCrudRoutes\");\n\n// Usando as rotas\nrouter.use(\"/\", homeRoutes);\nrouter.use(\"/\", authRoutes);\nrouter.use(\"/contato\", contatoRoutes);\nrouter.use(\"/contatos\", contatoCrudRoutes); // Rotas de CRUD de contatos\n\n// Rota protegida (dashboard)\nrouter.get(\"/dashboard\", requireAuth, (req, res) => {\n  res.render(\"dashboard\", {\n    titulo: \"📊 Dashboard\",\n    user: req.session.user,\n  });\n});\n\n// Rota 404\nrouter.use((req, res) => {\n  res.status(404).render(\"404\", {\n    titulo: \"404 - Página Não Encontrada\",\n  });\n});\n\nmodule.exports = router;"
+        }
+    ]
+}

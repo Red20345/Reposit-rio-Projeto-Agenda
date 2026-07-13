@@ -1,0 +1,30 @@
+{
+    "sourceFile": "src/controllers/homeController.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 3,
+            "patches": [
+                {
+                    "date": 1780706392718,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1780948079219,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,10 +1,12 @@\n exports.paginaInicial = (req, res) => {\n-  req.session.usuario = { nome: \"CR78\", logado: true };\n-  res.render(\"index\");\n+  res.render('index', {\n+    titulo: 'Este será o título da página',\n+    numeros: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]\n+  });\n   return;\n };\n \n exports.trataPost = (req, res) => {\n   res.send(req.body);\n   return;\n-};\n+};\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1780949435565,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,7 +1,7 @@\n exports.paginaInicial = (req, res) => {\n   res.render(\"index\", {\n-    titulo: \"Este será o título da página\",\n+    titulo: \" CR7 É O MELHOR JOGADOR DO MUNDO\",\n     numeros: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],\n   });\n   return;\n };\n"
+                },
+                {
+                    "date": 1780949444692,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,7 +1,7 @@\n exports.paginaInicial = (req, res) => {\n   res.render(\"index\", {\n-    titulo: \" CR7 É O MELHOR JOGADOR DO MUNDO\",\n+    titulo: \"Este será o título da página\",\n     numeros: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],\n   });\n   return;\n };\n"
+                }
+            ],
+            "date": 1780706392718,
+            "name": "Commit-0",
+            "content": "exports.paginaInicial = (req, res) => {\n  req.session.usuario = { nome: \"CR78\", logado: true };\n  res.render(\"index\");\n  return;\n};\n\nexports.trataPost = (req, res) => {\n  res.send(req.body);\n  return;\n};\n"
+        }
+    ]
+}

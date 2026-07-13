@@ -1,0 +1,73 @@
+<%- include('header') %>
+
+<div class="flash-messages">
+    <% if (typeof errors !== 'undefined' && errors.length > 0) { %>
+        <% errors.forEach(error => { %>
+            <div class="flash-message flash-error"><%= error %></div>
+        <% }) %>
+    <% } %>
+    <% if (typeof success !== 'undefined' && success.length > 0) { %>
+        <% success.forEach(msg => { %>
+            <div class="flash-message flash-success"><%= msg %></div>
+        <% }) %>
+    <% } %>
+</div>
+
+<h1 style="
+    font-size: 36px;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+"><%= titulo %></h1>
+
+<p style="font-size: 18px; color: #4b5563; line-height: 1.6;">
+    <%= mensagem %>
+</p>
+
+<% if (user) { %>
+    <div style="
+        margin-top: 30px;
+        padding: 20px;
+        background: #f3f4f6;
+        border-radius: 8px;
+        border-left: 4px solid #667eea;
+    ">
+        <h2 style="color: #374151;">Bem-vindo, <%= user.nome %>!</h2>
+        <p style="color: #6b7280; margin-top: 10px;">
+            <strong>Email:</strong> <%= user.email %>
+        </p>
+        <p style="color: #6b7280;">
+            <strong>ID:</strong> <%= user.id %>
+        </p>
+        <div style="margin-top: 15px;">
+            <a href="/dashboard" class="btn btn-primary">Ir para Dashboard</a>
+        </div>
+    </div>
+<% } else { %>
+    <div style="
+        margin-top: 30px;
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    ">
+        <a href="/login" class="btn btn-primary">Fazer Login</a>
+        <a href="/registro" class="btn btn-secondary">Criar Conta</a>
+    </div>
+    
+    <div style="
+        margin-top: 40px;
+        padding: 20px;
+        background: #f3f4f6;
+        border-radius: 8px;
+        border-left: 4px solid #764ba2;
+    ">
+        <h3 style="color: #374151;">Sobre o Sistema</h3>
+        <p style="color: #6b7280; margin-top: 10px;">
+            Este é um sistema de autenticação completo com login, cadastro e proteção de rotas.
+            Crie sua conta e comece a usar!
+        </p>
+    </div>
+<% } %>
+
+<%- include('footer') %>

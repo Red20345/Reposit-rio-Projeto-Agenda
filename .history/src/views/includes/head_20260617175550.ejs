@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agenda</title>
+    <!-- Bootstrap 4 CSS -->
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    />
+    <style>
+      /* HEADER AGENDA */
+      .header-agenda {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 1rem 0;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .header-agenda .navbar-brand {
+        color: #fff !important;
+        font-weight: 700;
+        font-size: 1.5rem;
+        letter-spacing: 0.5px;
+      }
+
+      .header-agenda .navbar-brand i {
+        margin-right: 10px;
+        font-size: 1.6rem;
+      }
+
+      .header-agenda .nav-link {
+        color: rgba(255, 255, 255, 0.85) !important;
+        font-weight: 500;
+        padding: 0.5rem 1.2rem !important;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+      }
+
+      .header-agenda .nav-link:hover {
+        background: rgba(255, 255, 255, 0.15);
+        color: #fff !important;
+        transform: translateY(-2px);
+      }
+
+      .header-agenda .nav-link.active {
+        background: rgba(255, 255, 255, 0.2);
+        color: #fff !important;
+      }
+
+      .header-agenda .nav-link i {
+        margin-right: 8px;
+      }
+
+      /* Botão toggler mobile */
+      .header-agenda .navbar-toggler {
+        border: 2px solid rgba(255, 255, 255, 0.5);
+        padding: 0.4rem 0.8rem;
+      }
+
+      .header-agenda .navbar-toggler-icon {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,0.8)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+      }
+
+      /* Badge de notificação */
+      .header-agenda .badge-notif {
+        background: #ff6b6b;
+        color: #fff;
+        border-radius: 50%;
+        padding: 2px 8px;
+        font-size: 0.7rem;
+        margin-left: 5px;
+        position: relative;
+        top: -8px;
+      }
+
+      /* Mobile */
+      @media (max-width: 991px) {
+        .header-agenda .nav-link {
+          padding: 0.6rem 1rem !important;
+          margin: 0.2rem 0;
+        }
+
+        .header-agenda .nav-link:hover {
+          transform: none;
+        }
+      }
+
+      /* Conteúdo exemplo */
+      .conteudo {
+        padding: 60px 20px;
+        text-align: center;
+      }
+      .conteudo h1 {
+        color: #333;
+        font-size: 2.5rem;
+        font-weight: 700;
+      }
+      .conteudo p {
+        color: #666;
+        font-size: 1.2rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER AGENDA -->
+    <header class="header-agenda">
+      <nav class="navbar navbar-expand-lg">
+        <div class="container">
+          <!-- Logo -->
+          <a class="navbar-brand" href="#">
+            <i class="fas fa-calendar-check"></i> Agenda
+          </a>
+
+          <!-- Botão mobile -->
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-toggle="collapse"
+            data-target="#menuAgenda"
+            aria-controls="menuAgenda"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <!-- Menu -->
+          <div class="collapse navbar-collapse" id="menuAgenda">
+            <ul class="navbar-nav ml-auto">
+              <li class="nav-item active">
+                <a class="nav-link active" href="#">
+                  <i class="fas fa-home"></i> Início
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#">
+                  <i class="fas fa-address-book"></i> Contatos
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#">
+                  <i class="fas fa-calendar-day"></i> Compromissos
+                  <span class="badge-notif">3</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#">
+                  <i class="fas fa-cog"></i> Configurações
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Conteúdo -->
+    <div class="conteudo">
+      <div class="container">
+        <h1>Bem-vindo à Agenda</h1>
+        <p>Gerencie seus contatos e compromissos</p>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  </body>
+</html>

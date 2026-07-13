@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <section class="container">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= titulo %></title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+      }
+
+      .container {
+        max-width: 600px;
+        margin: 50px auto;
+        padding: 30px;
+        background-color: white;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        color: #333;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+
+      .info {
+        text-align: center;
+        margin: 30px 0;
+        padding: 20px;
+        background-color: #f9f9f9;
+        border-radius: 5px;
+      }
+
+      .nav {
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      .nav a {
+        color: #007bff;
+        text-decoration: none;
+      }
+
+      .nav a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="container">
+      <h1><%= umaVariavelLocal %></h1>
+      <h2><%= titulo %></h2>
+
+      <div class="info">
+        <p><%= mensagem %></p>
+        <p>Email: contato@exemplo.com</p>
+        <p>Telefone: (11) 99999-9999</p>
+      </div>
+
+      <div class="nav">
+        <a href="/">Voltar para Home</a>
+      </div>
+    </section>
+  </body>
+</html>

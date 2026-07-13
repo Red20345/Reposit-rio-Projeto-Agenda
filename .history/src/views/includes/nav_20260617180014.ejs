@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Erro 404 - Página não encontrada</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Inclui a navegação -->
+    <%- include('includes/nav') %>
+
+    <div class="container mt-5">
+      <div class="row">
+        <div class="col-lg-2"></div>
+        <div class="col-lg-8 text-center">
+          <h1 class="display-1 text-danger">Erro 404!</h1>
+          <p class="lead">A página que você procura não existe.</p>
+          <a href="/" class="btn btn-primary mt-3"
+            >Voltar para a página inicial</a
+          >
+        </div>
+        <div class="col-lg-2"></div>
+      </div>
+    </div>
+
+    <!-- Inclui o rodapé -->
+    <%- include('includes/footer') %>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

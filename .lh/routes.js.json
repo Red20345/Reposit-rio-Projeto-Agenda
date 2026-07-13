@@ -1,0 +1,26 @@
+{
+    "sourceFile": "routes.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 2,
+            "patches": [
+                {
+                    "date": 1780706920339,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1781730304207,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -4,10 +4,6 @@\n const contatoController = require(\"./src/controllers/contatoController\");\n \n // Rotas da home\n route.get(\"/\", homeController.paginaInicial);\n-route.post(\"/\", homeController.trataPost);\n \n-// Rotas de contato\n-route.get(\"/contato\", contatoController.paginaInicial);\n-\n module.exports = route;\n"
+                },
+                {
+                    "date": 1781730318927,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,9 +1,9 @@\n const express = require(\"express\");\n const route = express.Router();\n const homeController = require(\"./src/controllers/homeController\");\n-const contatoController = require(\"./src/controllers/contatoController\");\n \n+\n // Rotas da home\n route.get(\"/\", homeController.paginaInicial);\n \n module.exports = route;\n"
+                }
+            ],
+            "date": 1780706920338,
+            "name": "Commit-0",
+            "content": "const express = require('express');\nconst route = express.Router();\nconst homeController = require('./src/controllers/homeController');\nconst contatoController = require('./src/controllers/contatoController');\n\n// Rotas da home\nroute.get('/', homeController.paginaInicial);\nroute.post('/', homeController.trataPost);\n\n// Rotas de contato\nroute.get('/contato', contatoController.paginaInicial);\n\n\nmodule.exports = route;\n"
+        }
+    ]
+}

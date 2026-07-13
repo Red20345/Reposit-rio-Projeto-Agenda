@@ -1,0 +1,18 @@
+{
+    "sourceFile": "src/views/compromissos.ejs",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1781732685823,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1781732685823,
+            "name": "Commit-0",
+            "content": "<!DOCTYPE html>\n<html lang=\"pt-BR\">\n<head>\n  <%- include('partials/head.ejs', { titulo: 'Compromissos' }) %>\n</head>\n<body>\n  <%- include('partials/nav.ejs', { currentPage: 'compromissos' }) %>\n\n  <div class=\"content\">\n    <h1>📅 Compromissos</h1>\n    <p class=\"subtitle\">Organize sua rotina diária</p>\n\n    <div class=\"cards-grid\">\n      <div class=\"card-item\">\n        <i class=\"fas fa-plus-circle\"></i>\n        <h3>Novo Compromisso</h3>\n        <p>Adicione um novo compromisso</p>\n      </div>\n      <div class=\"card-item\">\n        <i class=\"fas fa-list\"></i>\n        <h3>Lista de Compromissos</h3>\n        <p>Visualize todos os compromissos</p>\n      </div>\n      <div class=\"card-item\">\n        <i class=\"fas fa-calendar-alt\"></i>\n        <h3>Calendário</h3>\n        <p>Visualize por mês</p>\n      </div>\n      <div class=\"card-item\">\n        <i class=\"fas fa-bell\"></i>\n        <h3>Lembretes</h3>\n        <p>Configure lembretes</p>\n      </div>\n    </div>\n  </div>\n\n  <button class=\"btn-floating\" aria-label=\"Adicionar compromisso\">\n    <i class=\"fas fa-calendar-plus\"></i>\n  </button>\n\n  <%- include('partials/footer.ejs') %>\n</body>\n</html>"
+        }
+    ]
+}

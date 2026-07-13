@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <%- include('partials/head.ejs', { titulo: 'Página Inicial' }) %>
+</head>
+<body>
+  <%- include('partials/nav.ejs', { currentPage: 'home' }) %>
+
+  <% if (success && success.length > 0) { %>
+    <div class="flash-messages">
+      <% success.forEach(msg => { %>
+        <div class="flash-message flash-message-success">
+          <i class="fas fa-check-circle"></i> <%= msg %>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+
+  <% if (errors && errors.length > 0) { %>
+    <div class="flash-messages">
+      <% errors.forEach(msg => { %>
+        <div class="flash-message flash-message-error">
+          <i class="fas fa-exclamation-circle"></i> <%= msg %>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+
+  <div class="content">
+    <h1>📋 Bem-vindo à sua Agenda</h1>
+    <p class="subtitle">
+      Organize seus contatos e compromissos de forma simples e eficiente.
+    </p>
+
+    <div class="cards-grid">
+      <div class="card-item" onclick="window.location.href='/contatos'">
+        <i class="fas fa-users"></i>
+        <h3>Contatos</h3>
+        <p>Gerencie sua lista de contatos</p>
+      </div>
+      <div class="card-item" onclick="window.location.href='/compromissos'">
+        <i class="fas fa-clock"></i>
+        <h3>Compromissos</h3>
+        <p>Organize sua rotina diária</p>
+      </div>
+      <div class="card-item">
+        <i class="fas fa-bell"></i>
+        <h3>Lembretes</h3>
+        <p>Nunca mais esqueça nada</p>
+      </div>
+      <div class="card-item" onclick="window.location.href='/configuracoes'">
+        <i class="fas fa-chart-line"></i>
+        <h3>Estatísticas</h3>
+        <p>Veja seu progresso mensal</p>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-floating">
+    <i class="fas fa-plus"></i>
+  </button>
+
+  <%- include('partials/footer.ejs') %>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<%- include('../header') %>
+
+<div class="flash-messages">
+    <% if (typeof errors !== 'undefined' && errors.length > 0) { %>
+        <% errors.forEach(error => { %>
+            <div class="flash-message flash-error"><%= error %></div>
+        <% }) %>
+    <% } %>
+    <% if (typeof success !== 'undefined' && success.length > 0) { %>
+        <% success.forEach(msg => { %>
+            <div class="flash-message flash-success"><%= msg %></div>
+        <% }) %>
+    <% } %>
+</div>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 15px;">
+    <h1 style="
+        font-size: 32px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    "><%= titulo %></h1>
+    <a href="/contatos/create" class="btn btn-primary">
+        ➕ Novo Contato
+    </a>
+</div>
+
+<% if (contatos && contatos.length > 0) { %>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+        <% contatos.forEach(contato => { %>
+            <div style="
+                background: white;
+                border-radius: 12px;
+                padding: 20px;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+                border-left: 4px solid #667eea;
+            "
+            onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 10px 30px rgba(0,0,0,0.15)';"
+            onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 2px 10px rgba(0,0,0,0.1)';"
+            >
+                <h3 style="color: #374151; font-size: 18px; margin-bottom: 10px;">
+                    <%= contato.nome %> <%= contato.sobrenome || '' %>
+                </h3>
+                
+                <div style="color: #6b7280; line-height: 1.8; font-size: 14px;">
+                    <% if (contato.email) { %>
+                        <p>📧 <%= contato.email %></p>
+                    <% } %>
+                    <% if (contato.telefone) { %>
+                        <p>📱 <%= contato.telefone %></p>
+                    <% } %>
+                    <% if (contato.endereco) { %>
+                        <p>📍 <%= contato.endereco %></p>
+                    <% } %>
+                </div>
+                
+                <div style="
+                    margin-top: 15px;
+                    padding-top: 15px;
+                    border-top: 1px solid #e5e7eb;
+                    display: flex;
+                    gap: 10px;
+                ">
+                    <a href="/contatos/edit/<%= contato._id %>" class="btn btn-secondary" style="flex: 1; padding: 8px 12px; font-size: 14px;">
+                        ✏️ Editar
+                    </a>
+                    <a href="/contatos/delete/<%= contato._id %>" class="btn btn-danger" style="flex: 1; padding: 8px 12px; font-size: 14px;" onclick="return confirm('Tem certeza que deseja deletar este contato?')">
+                        🗑️ Deletar
+                    </a>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+<% } else { %>
+    <div style="
+        text-align: center;
+        padding: 60px 20px;
+        background: #f9fafb;
+        border-radius: 12px;
+        border: 2px dashed #e5e7eb;
+    ">
+        <p style="font-size: 24px; color: #6b7280; margin-bottom: 10px;">📭</p>
+        <p style="color: #6b7280; font-size: 16px;">Você ainda não tem contatos cadastrados.</p>
+        <a href="/contatos/create" class="btn btn-primary" style="margin-top: 20px;">
+            ➕ Adicionar Primeiro Contato
+        </a>
+    </div>
+<% } %>
+
+<%- include('../footer') %>

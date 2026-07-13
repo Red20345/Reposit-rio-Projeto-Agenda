@@ -1,0 +1,18 @@
+{
+    "sourceFile": "frontend/components/agenda.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1781732496411,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1781732496411,
+            "name": "Commit-0",
+            "content": "export class AgendaApp {\n  constructor() {\n    this.contatos = [];\n    this.compromissos = [];\n  }\n\n  init() {\n    this.carregarDados();\n    this.configurarEventos();\n    this.mostrarToast('Bem-vindo à sua Agenda!', 'success');\n  }\n\n  carregarDados() {\n    // Carrega dados do localStorage\n    const contatosSalvos = localStorage.getItem('agenda_contatos');\n    const compromissosSalvos = localStorage.getItem('agenda_compromissos');\n\n    if (contatosSalvos) {\n      this.contatos = JSON.parse(contatosSalvos);\n    }\n\n    if (compromissosSalvos) {\n      this.compromissos = JSON.parse(compromissosSalvos);\n    }\n\n    console.log(`📇 ${this.contatos.length} contatos carregados`);\n    console.log(`📅 ${this.compromissos.length} compromissos carregados`);\n  }\n\n  configurarEventos() {\n    // Botão flutuante\n    const btnFloating = document.querySelector('.btn-floating');\n    if (btnFloating) {\n      btnFloating.addEventListener('click', () => {\n        this.mostrarToast('Nova funcionalidade em breve!', 'warning');\n      });\n    }\n\n    // Clique nos cards\n    document.querySelectorAll('.card-item').forEach((card) => {\n      card.addEventListener('click', () => {\n        const titulo = card.querySelector('h3')?.textContent || 'Item';\n        this.mostrarToast(`Abrindo: ${titulo}`, 'success');\n      });\n    });\n  }\n\n  mostrarToast(mensagem, tipo = 'info') {\n    // Remove toasts antigos\n    const container = document.querySelector('.toast-container') || this.criarContainer();\n\n    const toast = document.createElement('div');\n    toast.className = `toast toast-${tipo}`;\n    toast.innerHTML = `\n      <i class=\"fas ${this.getIcone(tipo)}\"></i>\n      <span>${mensagem}</span>\n    `;\n\n    container.appendChild(toast);\n\n    // Remove após 3 segundos\n    setTimeout(() => {\n      toast.style.opacity = '0';\n      toast.style.transform = 'translateX(100%)';\n      toast.style.transition = '0.3s';\n      setTimeout(() => toast.remove(), 300);\n    }, 3000);\n  }\n\n  criarContainer() {\n    const container = document.createElement('div');\n    container.className = 'toast-container';\n    document.body.appendChild(container);\n    return container;\n  }\n\n  getIcone(tipo) {\n    const icones = {\n      success: 'fa-check-circle',\n      error: 'fa-exclamation-circle',\n      warning: 'fa-exclamation-triangle',\n      info: 'fa-info-circle'\n    };\n    return icones[tipo] || icones.info;\n  }\n}"
+        }
+    ]
+}

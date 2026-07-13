@@ -1,0 +1,18 @@
+{
+    "sourceFile": "frontend/main.js/main.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1781732448826,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1781732448826,
+            "name": "Commit-0",
+            "content": "import './styles/main.css';\nimport { AgendaApp } from './components/agenda.js';\n\n// Inicializa a aplicação quando o DOM estiver carregado\ndocument.addEventListener('DOMContentLoaded', () => {\n  const app = new AgendaApp();\n  app.init();\n});\n\nconsole.log('🚀 Aplicação Agenda carregada com sucesso!');"
+        }
+    ]
+}

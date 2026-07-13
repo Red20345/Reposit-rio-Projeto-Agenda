@@ -1,0 +1,70 @@
+<nav style="
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+">
+    <div style="
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    ">
+        <div style="display: flex; align-items: center; gap: 30px;">
+            <a href="/" style="
+                font-size: 24px;
+                font-weight: 700;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                text-decoration: none;
+            ">Meu Site</a>
+            
+            <div style="display: flex; gap: 20px;">
+                <a href="/" style="
+                    text-decoration: none;
+                    color: #374151;
+                    font-weight: 500;
+                    transition: color 0.3s ease;
+                ">Início</a>
+                <a href="/contato" style="
+                    text-decoration: none;
+                    color: #374151;
+                    font-weight: 500;
+                    transition: color 0.3s ease;
+                ">Contato</a>
+                <% if (user) { %>
+                <a href="/dashboard" style="
+                    text-decoration: none;
+                    color: #374151;
+                    font-weight: 500;
+                    transition: color 0.3s ease;
+                ">Dashboard</a>
+                <% } %>
+            </div>
+        </div>
+        
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <% if (user) { %>
+                <span style="color: #374151; font-weight: 500;">
+                    Olá, <%= user.nome %>
+                </span>
+                <a href="/logout" class="btn btn-danger" style="padding: 8px 16px; font-size: 14px;">
+                    Sair
+                </a>
+            <% } else { %>
+                <a href="/login" class="btn btn-secondary" style="padding: 8px 16px; font-size: 14px;">
+                    Entrar
+                </a>
+                <a href="/registro" class="btn btn-primary" style="padding: 8px 16px; font-size: 14px;">
+                    Cadastrar
+                </a>
+            <% } %>
+        </div>
+    </div>
+</nav>

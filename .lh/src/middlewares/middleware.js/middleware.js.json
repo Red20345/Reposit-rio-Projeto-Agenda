@@ -1,0 +1,26 @@
+{
+    "sourceFile": "src/middlewares/middleware.js/middleware.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 2,
+            "patches": [
+                {
+                    "date": 1780702915765,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1781021617431,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -7,4 +7,6 @@\n module.exports.outroMiddleware = (req, res, next) => {\n   console.log(\"Outro middleware executado\");\n   next();\n };\n+\n+\n"
+                },
+                {
+                    "date": 1781021625949,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -7,4 +7,15 @@\n module.exports.outroMiddleware = (req, res, next) => {\n   console.log(\"Outro middleware executado\");\n   next();\n };\n+\n+exports.checkCsrfError = (err, req, res, next) => {\n+  if(err && 'EBADCSRFTOKEN' === err.code) {\n+    return res.render('404');\n+  }\n+};\n+\n+exports.csrfMiddleware = (req, res, next) => {\n+  res.locals.csrfToken = req.csrfToken();\n+  next();\n+};\n\\ No newline at end of file\n"
+                }
+            ],
+            "date": 1780702915765,
+            "name": "Commit-0",
+            "content": "// src/middlewares/middleware.js\nmodule.exports.middlewareGlobal = (req, res, next) => {\n  console.log('Middleware Global executado');\n  next();\n};\n\nmodule.exports.outroMiddleware = (req, res, next) => {\n  console.log('Outro middleware executado');\n  next();\n};"
+        }
+    ]
+}

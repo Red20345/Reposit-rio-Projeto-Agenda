@@ -1,0 +1,30 @@
+{
+    "sourceFile": "src/views/includes/head.ejs",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 3,
+            "patches": [
+                {
+                    "date": 1780948297777,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1781728025491,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -0,0 +1,21 @@\n+<!doctype html>\n+<html lang=\"en\">\n+  <head>\n+    <!-- Required meta tags -->\n+    <meta charset=\"utf-8\" />\n+    <meta\n+      name=\"viewport\"\n+      content=\"width=device-width, initial-scale=1, shrink-to-fit=no\"\n+    />\n+\n+    <!-- Bootstrap CSS -->\n+    <link\n+      rel=\"stylesheet\"\n+      href=\"https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css\"\n+      integrity=\"sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T\"\n+      crossorigin=\"anonymous\"\n+    />\n+\n+    <title>Hello, world!</title>\n+  </head>\n+  <body>\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1781728565402,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,22 +1,74 @@\n-<!doctype html>\n-<html lang=\"en\">\n+\n+<!DOCTYPE html>\n+<html lang=\"pt-br\">\n   <head>\n-    <!-- Required meta tags -->\n-    <meta charset=\"utf-8\" />\n-    <meta\n-      name=\"viewport\"\n-      content=\"width=device-width, initial-scale=1, shrink-to-fit=no\"\n-    />\n+    <meta charset=\"UTF-8\" />\n+    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n+    <title><%= titulo %></title>\n+    <style>\n+      * {\n+        margin: 0;\n+        padding: 0;\n+        box-sizing: border-box;\n+      }\n \n-    <!-- Bootstrap CSS -->\n-    <link\n-      rel=\"stylesheet\"\n-      href=\"https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css\"\n-      integrity=\"sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T\"\n-      crossorigin=\"anonymous\"\n-    />\n+      body {\n+        font-family: Arial, sans-serif;\n+        background-color: #f4f4f4;\n+      }\n \n-    <title>Hello, world!</title>\n+      .container {\n+        max-width: 600px;\n+        margin: 50px auto;\n+        padding: 30px;\n+        background-color: white;\n+        border-radius: 8px;\n+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\n+      }\n+\n+      h1 {\n+        color: #333;\n+        margin-bottom: 20px;\n+        text-align: center;\n+      }\n+\n+      .info {\n+        text-align: center;\n+        margin: 30px 0;\n+        padding: 20px;\n+        background-color: #f9f9f9;\n+        border-radius: 5px;\n+      }\n+\n+      .nav {\n+        text-align: center;\n+        margin-top: 20px;\n+      }\n+\n+      .nav a {\n+        color: #007bff;\n+        text-decoration: none;\n+      }\n+\n+      .nav a:hover {\n+        text-decoration: underline;\n+      }\n+    </style>\n   </head>\n-  <body></body>\n+  <body>\n+    <section class=\"container\">\n+      <h1><%= umaVariavelLocal %></h1>\n+      <h2><%= titulo %></h2>\n+\n+      <div class=\"info\">\n+        <p><%= mensagem %></p>\n+        <p>Email: contato@exemplo.com</p>\n+        <p>Telefone: (11) 99999-9999</p>\n+      </div>\n+\n+      <div class=\"nav\">\n+        <a href=\"/\">Voltar para Home</a>\n+      </div>\n+    </section>\n+  </body>\n </html>\n"
+                },
+                {
+                    "date": 1781728584440,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -12,9 +12,9 @@\n       }\n \n       body {\n         font-family: Arial, sans-serif;\n-        background-color: #f4f4f4;\n+        background-color: #ff0000;\n       }\n \n       .container {\n         max-width: 600px;\n"
+                }
+            ],
+            "date": 1780948297777,
+            "name": "Commit-0",
+            "content": "<!DOCTYPE html>\n<html lang=\"pt-BR\">\n\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <meta http-equiv=\"X-UA-Compatible\" content=\"ie=edge\">\n  <title>Um teste</title>\n</head>\n\n<body>"
+        }
+    ]
+}

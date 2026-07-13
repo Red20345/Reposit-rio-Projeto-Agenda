@@ -1,0 +1,73 @@
+<%- include('../header') %>
+
+<div class="flash-messages">
+    <% if (typeof errors !== 'undefined' && errors.length > 0) { %>
+        <% errors.forEach(error => { %>
+            <div class="flash-message flash-error"><%= error %></div>
+        <% }) %>
+    <% } %>
+    <% if (typeof success !== 'undefined' && success.length > 0) { %>
+        <% success.forEach(msg => { %>
+            <div class="flash-message flash-success"><%= msg %></div>
+        <% }) %>
+    <% } %>
+</div>
+
+<div style="max-width: 600px; margin: 0 auto;">
+    <h1 style="
+        font-size: 28px;
+        margin-bottom: 30px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    "><%= titulo %></h1>
+
+    <form action="/contatos/edit/<%= contato._id %>" method="POST">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        
+        <div class="form-group">
+            <label for="nome">Nome *</label>
+            <input type="text" id="nome" name="nome" required value="<%= contato.nome %>">
+        </div>
+        
+        <div class="form-group">
+            <label for="sobrenome">Sobrenome</label>
+            <input type="text" id="sobrenome" name="sobrenome" value="<%= contato.sobrenome || '' %>">
+        </div>
+        
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" value="<%= contato.email || '' %>">
+        </div>
+        
+        <div class="form-group">
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" name="telefone" value="<%= contato.telefone || '' %>">
+        </div>
+        
+        <div class="form-group">
+            <label for="endereco">Endereço</label>
+            <input type="text" id="endereco" name="endereco" value="<%= contato.endereco || '' %>">
+        </div>
+        
+        <div style="display: flex; gap: 15px; margin-top: 20px;">
+            <button type="submit" class="btn btn-primary" style="flex: 1;">
+                💾 Atualizar Contato
+            </button>
+            <a href="/contatos" class="btn btn-secondary" style="flex: 1; text-align: center;">
+                ↩️ Cancelar
+            </a>
+        </div>
+    </form>
+
+    <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb;">
+        <small style="color: #6b7280;">
+            Criado em: <%= contato.createdAt.toLocaleDateString('pt-BR') %> às <%= contato.createdAt.toLocaleTimeString('pt-BR') %>
+        </small><br>
+        <small style="color: #6b7280;">
+            Última atualização: <%= contato.updatedAt.toLocaleDateString('pt-BR') %> às <%= contato.updatedAt.toLocaleTimeString('pt-BR') %>
+        </small>
+    </div>
+</div>
+
+<%- include('../footer') %>

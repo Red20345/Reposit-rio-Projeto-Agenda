@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minha Agenda</title>
+    <!-- Bootstrap 4 CSS -->
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    />
+    <style>
+      /* RESET */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #f5f7fb;
+        padding-top: 80px;
+      }
+
+      /* ===== HEADER AGENDA ===== */
+      .header-agenda {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 15px 0;
+        box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        transition: all 0.3s ease;
+      }
+
+      .header-agenda .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+
+      /* LOGO */
+      .header-agenda .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: #fff;
+        font-size: 1.6rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+
+      .header-agenda .logo i {
+        font-size: 2rem;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 8px;
+        border-radius: 12px;
+        transition: 0.3s;
+      }
+
+      .header-agenda .logo:hover {
+        color: #fff;
+        text-decoration: none;
+      }
+
+      .header-agenda .logo:hover i {
+        transform: rotate(-10deg) scale(1.05);
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      .header-agenda .logo span {
+        font-weight: 300;
+        opacity: 0.8;
+      }
+
+      /* MENU */
+      .header-agenda .menu {
+        display: flex;
+        list-style: none;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        align-items: center;
+      }
+
+      .header-agenda .menu li a {
+        color: rgba(255, 255, 255, 0.85);
+        text-decoration: none;
+        padding: 8px 18px;
+        border-radius: 30px;
+        font-weight: 500;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .header-agenda .menu li a i {
+        font-size: 1rem;
+      }
+
+      .header-agenda .menu li a:hover {
+        background: rgba(255, 255, 255, 0.15);
+        color: #fff;
+        transform: translateY(-2px);
+      }
+
+      .header-agenda .menu li a.active {
+        background: rgba(255, 255, 255, 0.2);
+        color: #fff;
+      }
+
+      /* BADGE */
+      .header-agenda .badge-count {
+        background: #ff6b6b;
+        color: #fff;
+        border-radius: 50%;
+        padding: 2px 8px;
+        font-size: 0.6rem;
+        font-weight: 700;
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        border: 2px solid #764ba2;
+      }
+
+      /* BOTÃO MOBILE */
+      .header-agenda .menu-toggle {
+        display: none;
+        background: rgba(255, 255, 255, 0.15);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        color: #fff;
+        padding: 8px 16px;
+        border-radius: 10px;
+        font-size: 1.3rem;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .header-agenda .menu-toggle:hover {
+        background: rgba(255, 255, 255, 0.25);
+      }
+
+      /* AVATAR */
+      .header-agenda .avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: 700;
+        font-size: 1.1rem;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .header-agenda .avatar:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: scale(1.05);
+      }
+
+      /* ===== RESPONSIVO ===== */
+      @media (max-width: 992px) {
+        .header-agenda .menu-toggle {
+          display: block;
+        }
+
+        .header-agenda .menu {
+          display: none;
+          flex-direction: column;
+          width: 100%;
+          padding: 15px 0 5px 0;
+          gap: 5px;
+        }
+
+        .header-agenda .menu.open {
+          display: flex;
+        }
+
+        .header-agenda .menu li a {
+          padding: 10px 16px;
+          width: 100%;
+          border-radius: 10px;
+          justify-content: flex-start;
+        }
+
+        .header-agenda .menu li a:hover {
+          transform: none;
+        }
+
+        .header-agenda .menu li a .badge-count {
+          position: static;
+          margin-left: 5px;
+        }
+
+        .header-agenda .avatar {
+          display: none;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .header-agenda .logo {
+          font-size: 1.2rem;
+        }
+        .header-agenda .logo i {
+          font-size: 1.5rem;
+          padding: 6px;
+        }
+      }
+
+      /* ===== CONTEÚDO ===== */
+      .content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      .content h1 {
+        color: #2d3436;
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      .content .subtitle {
+        color: #636e72;
+        font-size: 1.1rem;
+        margin-bottom: 30px;
+      }
+
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        margin-top: 20px;
+      }
+
+      .cards-grid .card-item {
+        background: #fff;
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        transition: 0.3s;
+        border: 1px solid rgba(0, 0, 0, 0.03);
+      }
+
+      .cards-grid .card-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(102, 126, 234, 0.15);
+      }
+
+      .cards-grid .card-item i {
+        font-size: 2.5rem;
+        color: #667eea;
+        margin-bottom: 12px;
+      }
+
+      .cards-grid .card-item h3 {
+        font-size: 1.1rem;
+        color: #2d3436;
+        margin-bottom: 6px;
+      }
+
+      .cards-grid .card-item p {
+        color: #636e72;
+        font-size: 0.95rem;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===== HEADER AGENDA ===== -->
+    <header class="header-agenda">
+      <div class="container">
+        <!-- Logo -->
+        <a href="#" class="logo">
+          <i class="fas fa-calendar-check"></i>
+          <div>Minha<span>Agenda</span></div>
+        </a>
+
+        <!-- Botão Mobile -->
+        <button class="menu-toggle" onclick="toggleMenu()">
+          <i class="fas fa-bars"></i>
+        </button>
+
+        <!-- Menu -->
+        <ul class="menu" id="menuNav">
+          <li>
+            <a href="#" class="active"> <i class="fas fa-home"></i> Início </a>
+          </li>
+          <li>
+            <a href="#"> <i class="fas fa-address-book"></i> Contatos </a>
+          </li>
+          <li>
+            <a href="#">
+              <i class="fas fa-calendar-day"></i> Compromissos
+              <span class="badge-count">3</span>
+            </a>
+          </li>
+          <li>
+            <a href="#"> <i class="fas fa-cog"></i> Configurações </a>
+          </li>
+          <li style="margin-left: 10px">
+            <div class="avatar">JD</div>
+          </li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+    <div class="content">
+      <h1>📋 Bem-vindo à sua Agenda</h1>
+      <p class="subtitle">
+        Organize seus contatos e compromissos de forma simples e eficiente.
+      </p>
+
+      <div class="cards-grid">
+        <div class="card-item">
+          <i class="fas fa-users"></i>
+          <h3>Contatos</h3>
+          <p>Gerencie sua lista de contatos</p>
+        </div>
+        <div class="card-item">
+          <i class="fas fa-clock"></i>
+          <h3>Compromissos</h3>
+          <p>Organize sua rotina diária</p>
+        </div>
+        <div class="card-item">
+          <i class="fas fa-bell"></i>
+          <h3>Lembretes</h3>
+          <p>Nunca mais esqueça nada</p>
+        </div>
+        <div class="card-item">
+          <i class="fas fa-chart-line"></i>
+          <h3>Estatísticas</h3>
+          <p>Veja seu progresso mensal</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SCRIPT ===== -->
+    <script>
+      function toggleMenu() {
+        const menu = document.getElementById("menuNav");
+        menu.classList.toggle("open");
+      }
+
+      // Fecha menu ao clicar em um link (mobile)
+      document.querySelectorAll(".menu a").forEach((link) => {
+        link.addEventListener("click", function (e) {
+          if (window.innerWidth <= 992) {
+            const menu = document.getElementById("menuNav");
+            menu.classList.remove("open");
+          }
+        });
+      });
+
+      // Atualiza link ativo
+      document.querySelectorAll(".menu a").forEach((link) => {
+        link.addEventListener("click", function (e) {
+          document
+            .querySelectorAll(".menu a")
+            .forEach((l) => l.classList.remove("active"));
+          this.classList.add("active");
+        });
+      });
+    </script>
+  </body>
+</html>

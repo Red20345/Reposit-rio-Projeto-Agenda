@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+    <!-- Bootstrap 4 -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .login-container {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            max-width: 1000px;
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .login-form {
+            flex: 1 1 60%;
+            padding: 50px 40px;
+            min-width: 320px;
+        }
+
+        .login-form .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .login-form .logo i {
+            font-size: 2rem;
+            color: #667eea;
+        }
+
+        .login-form .logo h2 {
+            font-weight: 700;
+            color: #1a1a1a;
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        .login-form .logo h2 span { color: #667eea; }
+
+        .login-form .title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+
+        .login-form .subtitle {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .login-form .form-group { margin-bottom: 20px; }
+        .login-form .form-group label {
+            font-weight: 600;
+            color: #333;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+        }
+
+        .login-form .form-group label i { color: #667eea; margin-right: 6px; }
+
+        .login-form .form-control {
+            border: 2px solid #e8ecf1;
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .login-form .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102,126,234,0.15);
+            background: #fff;
+        }
+
+        .login-form .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 10px;
+            padding: 13px;
+            font-weight: 600;
+            font-size: 1rem;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102,126,234,0.3);
+            color: #fff;
+        }
+
+        .login-form .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102,126,234,0.4);
+        }
+
+        .login-form .btn-primary i { margin-right: 8px; }
+
+        .login-banner {
+            flex: 1 1 40%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-align: center;
+            min-width: 280px;
+        }
+
+        .login-banner i {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .login-banner h2 {
+            font-weight: 700;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .login-banner p {
+            opacity: 0.85;
+            font-size: 1rem;
+            line-height: 1.6;
+            max-width: 300px;
+        }
+
+        .login-banner .features {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+            text-align: left;
+            width: 100%;
+            max-width: 280px;
+        }
+
+        .login-banner .features li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 0;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .login-banner .features li i {
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        .alert-custom {
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .login-form { padding: 30px 25px; min-width: unset; }
+            .login-banner { padding: 30px 25px; min-width: unset; }
+            .login-banner i { font-size: 3.5rem; }
+            .login-banner h2 { font-size: 1.5rem; }
+            .login-form .title { font-size: 1.5rem; }
+        }
+
+        .demo-info {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-top: 15px;
+            border: 1px dashed #667eea;
+        }
+
+        .demo-info small {
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        .demo-info strong {
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-form">
+            <div class="logo">
+                <i class="fas fa-calendar-check"></i>
+                <h2>Agenda<span>App</span></h2>
+            </div>
+
+            <h1 class="title">Bem-vindo 👋</h1>
+            <p class="subtitle">Entre na sua conta para acessar sua agenda</p>
+
+            <% if (error) { %>
+                <div class="alert alert-danger alert-custom">
+                    <i class="fas fa-exclamation-circle"></i> <%= error %>
+                </div>
+            <% } %>
+
+            <form action="/login" method="POST">
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> E-mail</label>
+                    <input 
+                        type="email" 
+                        class="form-control" 
+                        id="email" 
+                        name="email" 
+                        placeholder="seu@email.com" 
+                        value="admin@agenda.com"
+                        required 
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label for="password"><i class="fas fa-lock"></i> Senha</label>
+                    <input 
+                        type="password" 
+                        class="form-control" 
+                        id="password" 
+                        name="password" 
+                        placeholder="Digite sua senha" 
+                        value="123456"
+                        required 
+                    />
+                </div>
+
+                <div class="options" style="display:flex; justify-content:space-between; align-items:center; margin:15px 0 25px 0;">
+                    <label style="display:flex; align-items:center; gap:8px; color:#555; font-size:0.9rem;">
+                        <input type="checkbox" checked /> Lembrar-me
+                    </label>
+                    <a href="#" style="color:#667eea; text-decoration:none; font-weight:500; font-size:0.9rem;">Esqueceu a senha?</a>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Entrar
+                </button>
+            </form>
+
+            <div class="demo-info">
+                <small>
+                    <i class="fas fa-info-circle"></i> 
+                    <strong>Demo:</strong> admin@agenda.com / 123456
+                </small>
+            </div>
+        </div>
+
+        <div class="login-banner">
+            <i class="fas fa-calendar-check"></i>
+            <h2>Sua Agenda Digital</h2>
+            <p>Gerencie contatos, compromissos e lembretes em um só lugar.</p>
+            <ul class="features">
+                <li><i class="fas fa-check-circle"></i> Contatos organizados</li>
+                <li><i class="fas fa-check-circle"></i> Compromissos diários</li>
+                <li><i class="fas fa-check-circle"></i> Lembretes inteligentes</li>
+                <li><i class="fas fa-check-circle"></i> Acesso rápido e seguro</li>
+            </ul>
+        </div>
+    </div>
+
+</body>
+</html>

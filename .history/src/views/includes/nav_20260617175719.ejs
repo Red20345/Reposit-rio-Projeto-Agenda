@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agenda</title>
+    <!-- Bootstrap 4 CSS -->
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    />
+    <style>
+      /* RESET */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #f0f2f5;
+        padding-top: 80px;
+      }
+
+      /* ===== NAVBAR PRETO ===== */
+      .navbar-preta {
+        background: #1a1a1a !important;
+        padding: 0.8rem 0;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        border-bottom: 2px solid #333;
+      }
+
+      .navbar-preta .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      /* LOGO */
+      .navbar-preta .logo {
+        color: #fff;
+        font-size: 1.5rem;
+        font-weight: 700;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .navbar-preta .logo i {
+        font-size: 1.8rem;
+        color: #667eea;
+      }
+
+      .navbar-preta .logo:hover {
+        color: #fff;
+        text-decoration: none;
+      }
+
+      .navbar-preta .logo span {
+        color: #667eea;
+      }
+
+      /* MENU */
+      .navbar-preta .menu {
+        display: flex;
+        list-style: none;
+        gap: 5px;
+        margin: 0;
+        padding: 0;
+        align-items: center;
+      }
+
+      .navbar-preta .menu li a {
+        color: #aaa;
+        text-decoration: none;
+        padding: 0.6rem 1.2rem;
+        border-radius: 8px;
+        font-weight: 500;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+      }
+
+      .navbar-preta .menu li a i {
+        font-size: 1rem;
+      }
+
+      .navbar-preta .menu li a:hover {
+        background: #2a2a2a;
+        color: #fff;
+      }
+
+      .navbar-preta .menu li a.active {
+        background: #667eea;
+        color: #fff;
+      }
+
+      /* BADGE */
+      .navbar-preta .badge-count {
+        background: #ff6b6b;
+        color: #fff;
+        border-radius: 50%;
+        padding: 2px 8px;
+        font-size: 0.6rem;
+        font-weight: 700;
+      }
+
+      /* BOTÃO MOBILE */
+      .navbar-preta .menu-toggle {
+        display: none;
+        background: transparent;
+        border: 2px solid #444;
+        color: #fff;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-size: 1.3rem;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .navbar-preta .menu-toggle:hover {
+        background: #2a2a2a;
+        border-color: #667eea;
+      }
+
+      /* AVATAR */
+      .navbar-preta .avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: #2a2a2a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: 700;
+        font-size: 1rem;
+        border: 2px solid #444;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .navbar-preta .avatar:hover {
+        border-color: #667eea;
+        background: #333;
+      }
+
+      /* ===== RESPONSIVO ===== */
+      @media (max-width: 992px) {
+        .navbar-preta .menu-toggle {
+          display: block;
+        }
+
+        .navbar-preta .menu {
+          display: none;
+          flex-direction: column;
+          width: 100%;
+          padding: 15px 0 5px 0;
+          gap: 5px;
+        }
+
+        .navbar-preta .menu.open {
+          display: flex;
+        }
+
+        .navbar-preta .menu li a {
+          padding: 0.8rem 1rem;
+          width: 100%;
+          border-radius: 6px;
+          justify-content: flex-start;
+        }
+
+        .navbar-preta .menu li a:hover {
+          transform: none;
+        }
+
+        .navbar-preta .avatar {
+          display: none;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .navbar-preta .logo {
+          font-size: 1.2rem;
+        }
+        .navbar-preta .logo i {
+          font-size: 1.4rem;
+        }
+      }
+
+      /* ===== CONTEÚDO ===== */
+      .content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      .content h1 {
+        color: #1a1a1a;
+        font-size: 2.2rem;
+        font-weight: 700;
+      }
+
+      .content .subtitle {
+        color: #666;
+        font-size: 1.1rem;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 30px;
+      }
+
+      .cards .card {
+        background: #fff;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        transition: 0.3s;
+        border: 1px solid #eee;
+      }
+
+      .cards .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .cards .card i {
+        font-size: 2.5rem;
+        color: #667eea;
+        margin-bottom: 10px;
+      }
+
+      .cards .card h3 {
+        font-size: 1.1rem;
+        color: #1a1a1a;
+      }
+
+      .cards .card p {
+        color: #666;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===== NAVBAR PRETO ===== -->
+    <nav class="navbar-preta">
+      <div class="container">
+        <!-- Logo -->
+        <a href="#" class="logo">
+          <i class="fas fa-calendar-check"></i>
+          <span>Agenda</span>App
+        </a>
+
+        <!-- Botão Mobile -->
+        <button class="menu-toggle" onclick="toggleMenu()">
+          <i class="fas fa-bars"></i>
+        </button>
+
+        <!-- Menu -->
+        <ul class="menu" id="menuNav">
+          <li>
+            <a href="#" class="active"> <i class="fas fa-home"></i> Início </a>
+          </li>
+          <li>
+            <a href="#"> <i class="fas fa-address-book"></i> Contatos </a>
+          </li>
+          <li>
+            <a href="#">
+              <i class="fas fa-calendar-day"></i> Compromissos
+              <span class="badge-count">3</span>
+            </a>
+          </li>
+          <li>
+            <a href="#"> <i class="fas fa-cog"></i> Configurações </a>
+          </li>
+          <li style="margin-left: 10px">
+            <div class="avatar">JD</div>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ===== CONTEÚDO ===== -->
+    <div class="content">
+      <h1>📋 Minha Agenda</h1>
+      <p class="subtitle">
+        Organize seus contatos e compromissos em um só lugar.
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <i class="fas fa-users"></i>
+          <h3>Contatos</h3>
+          <p>Gerencie sua lista de contatos</p>
+        </div>
+        <div class="card">
+          <i class="fas fa-clock"></i>
+          <h3>Compromissos</h3>
+          <p>Organize sua rotina diária</p>
+        </div>
+        <div class="card">
+          <i class="fas fa-bell"></i>
+          <h3>Lembretes</h3>
+          <p>Nunca mais esqueça nada</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SCRIPT ===== -->
+    <script>
+      function toggleMenu() {
+        const menu = document.getElementById("menuNav");
+        menu.classList.toggle("open");
+      }
+
+      // Fecha menu ao clicar em um link (mobile)
+      document.querySelectorAll(".menu a").forEach((link) => {
+        link.addEventListener("click", function () {
+          if (window.innerWidth <= 992) {
+            document.getElementById("menuNav").classList.remove("open");
+          }
+          document
+            .querySelectorAll(".menu a")
+            .forEach((l) => l.classList.remove("active"));
+          this.classList.add("active");
+        });
+      });
+    </script>
+  </body>
+</html>

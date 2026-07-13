@@ -1,0 +1,445 @@
+<%- include('../header') %>
+
+<div class="flash-messages">
+    <% if (typeof errors !== 'undefined' && errors.length > 0) { %>
+        <% errors.forEach(error => { %>
+            <div class="flash-message flash-error"><%= error %></div>
+        <% }) %>
+    <% } %>
+    <% if (typeof success !== 'undefined' && success.length > 0) { %>
+        <% success.forEach(msg => { %>
+            <div class="flash-message flash-success"><%= msg %></div>
+        <% }) %>
+    <% } %>
+</div>
+
+<style>
+    .header-contatos {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    .header-contatos h1 {
+        font-size: 32px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    
+    .search-box {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+    .search-box input {
+        flex: 1;
+        padding: 12px 20px;
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: border-color 0.3s ease;
+        min-width: 200px;
+    }
+    .search-box input:focus {
+        outline: none;
+        border-color: #667eea;
+    }
+    
+    .contador {
+        color: #6b7280;
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+    .contador strong {
+        color: #374151;
+        font-size: 18px;
+    }
+    
+    .grid-contatos {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+    }
+    
+    .contato-card {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+        border-left: 4px solid #667eea;
+    }
+    .contato-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+    .contato-card .nome {
+        color: #374151;
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+    .contato-card .nome .data {
+        font-size: 12px;
+        color: #9ca3af;
+        font-weight: 400;
+    }
+    .contato-card .info {
+        color: #6b7280;
+        line-height: 1.8;
+        font-size: 14px;
+    }
+    .contato-card .info .sem-info {
+        color: #9ca3af;
+        font-style: italic;
+    }
+    .contato-card .acoes {
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px solid #e5e7eb;
+        display: flex;
+        gap: 10px;
+    }
+    .contato-card .acoes .btn {
+        flex: 1;
+        padding: 8px 12px;
+        font-size: 14px;
+        text-align: center;
+    }
+    
+    /* Modal de confirmação */
+    .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(5px);
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+    }
+    .modal-overlay.active {
+        display: flex;
+    }
+    .modal {
+        background: white;
+        border-radius: 16px;
+        padding: 30px;
+        max-width: 450px;
+        width: 90%;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        animation: modalSlideIn 0.3s ease-out;
+    }
+    @keyframes modalSlideIn {
+        from {
+            transform: translateY(-50px) scale(0.9);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+    }
+    .modal .modal-icon {
+        text-align: center;
+        font-size: 48px;
+        margin-bottom: 15px;
+    }
+    .modal h2 {
+        text-align: center;
+        color: #374151;
+        margin-bottom: 10px;
+    }
+    .modal p {
+        text-align: center;
+        color: #6b7280;
+        margin-bottom: 20px;
+        line-height: 1.6;
+    }
+    .modal p .destaque {
+        color: #374151;
+        font-weight: 600;
+    }
+    .modal p .aviso {
+        color: #ef4444;
+        font-size: 14px;
+    }
+    .modal .modal-acoes {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+    }
+    .modal .modal-acoes .btn {
+        min-width: 120px;
+    }
+    
+    .vazio {
+        text-align: center;
+        padding: 60px 20px;
+        background: #f9fafb;
+        border-radius: 12px;
+        border: 2px dashed #e5e7eb;
+        grid-column: 1 / -1;
+    }
+    .vazio .emoji {
+        font-size: 48px;
+        margin-bottom: 10px;
+    }
+    .vazio h3 {
+        color: #374151;
+        margin-bottom: 10px;
+    }
+    .vazio p {
+        color: #6b7280;
+        margin-bottom: 20px;
+    }
+    
+    .sem-resultados {
+        text-align: center;
+        padding: 60px 20px;
+        background: #f9fafb;
+        border-radius: 12px;
+        border: 2px dashed #e5e7eb;
+        grid-column: 1 / -1;
+    }
+    .sem-resultados .emoji {
+        font-size: 48px;
+        margin-bottom: 10px;
+    }
+    .sem-resultados h3 {
+        color: #374151;
+        margin-bottom: 10px;
+    }
+    .sem-resultados p {
+        color: #6b7280;
+        margin-bottom: 20px;
+    }
+    
+    @media (max-width: 768px) {
+        .grid-contatos {
+            grid-template-columns: 1fr;
+        }
+        .search-box {
+            flex-direction: column;
+        }
+        .search-box input {
+            width: 100%;
+        }
+        .search-box .btn {
+            width: 100%;
+        }
+        .modal .modal-acoes {
+            flex-direction: column;
+        }
+        .modal .modal-acoes .btn {
+            width: 100%;
+        }
+        .header-contatos {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .header-contatos h1 {
+            text-align: center;
+        }
+        .header-contatos .btn {
+            text-align: center;
+        }
+    }
+</style>
+
+<!-- Header -->
+<div class="header-contatos">
+    <h1><%= titulo %></h1>
+    <a href="/contatos/create" class="btn btn-primary">
+        ➕ Novo Contato
+    </a>
+</div>
+
+<!-- Busca -->
+<div class="search-box">
+    <input 
+        type="text" 
+        id="searchInput" 
+        placeholder="🔍 Buscar contato por nome, email ou telefone..." 
+        onkeyup="filtrarContatos()"
+    >
+    <button class="btn btn-secondary" onclick="filtrarContatos()">🔍 Buscar</button>
+    <button class="btn btn-secondary" onclick="limparBusca()">✖️ Limpar</button>
+</div>
+
+<!-- Contador -->
+<div class="contador">
+    Total: <strong id="totalContatos"><%= total || 0 %></strong> contato(s)
+</div>
+
+<!-- Lista de Contatos -->
+<div class="grid-contatos" id="listaContatos">
+    <% if (contatos && contatos.length > 0) { %>
+        <% contatos.forEach(contato => { %>
+            <div class="contato-card" 
+                 data-nome="<%= contato.nome.toLowerCase() %>" 
+                 data-email="<%= contato.email ? contato.email.toLowerCase() : '' %>" 
+                 data-telefone="<%= contato.telefone || '' %>">
+                
+                <div class="nome">
+                    <%= contato.nome %> <%= contato.sobrenome || '' %>
+                    <span class="data">
+                        (<%= new Date(contato.createdAt).toLocaleDateString('pt-BR') %>)
+                    </span>
+                </div>
+                
+                <div class="info">
+                    <% if (contato.email) { %>
+                        <p>📧 <span class="email-text"><%= contato.email %></span></p>
+                    <% } %>
+                    <% if (contato.telefone) { %>
+                        <p>📱 <span class="telefone-text"><%= contato.telefone %></span></p>
+                    <% } %>
+                    <% if (contato.endereco) { %>
+                        <p>📍 <%= contato.endereco %></p>
+                    <% } %>
+                    <% if (!contato.email && !contato.telefone && !contato.endereco) { %>
+                        <p class="sem-info">Sem informações adicionais</p>
+                    <% } %>
+                </div>
+                
+                <div class="acoes">
+                    <a href="/contatos/edit/<%= contato._id %>" class="btn btn-secondary">
+                        ✏️ Editar
+                    </a>
+                    <button class="btn btn-danger" onclick="confirmarDelete('<%= contato._id %>', '<%= contato.nome %>')">
+                        🗑️ Deletar
+                    </button>
+                </div>
+            </div>
+        <% }) %>
+    <% } else { %>
+        <div class="vazio">
+            <div class="emoji">📭</div>
+            <h3>Nenhum contato encontrado</h3>
+            <p>Você ainda não tem contatos cadastrados. Comece agora!</p>
+            <a href="/contatos/create" class="btn btn-primary">
+                ➕ Adicionar Primeiro Contato
+            </a>
+        </div>
+    <% } %>
+</div>
+
+<!-- Modal de Confirmação de Delete -->
+<div class="modal-overlay" id="modalDelete">
+    <div class="modal">
+        <div class="modal-icon">⚠️</div>
+        <h2>Confirmar Exclusão</h2>
+        <p>
+            Tem certeza que deseja deletar o contato <span class="destaque" id="contatoNome"></span>?
+            <br>
+            <span class="aviso">⚠️ Esta ação não pode ser desfeita!</span>
+        </p>
+        <div class="modal-acoes">
+            <button class="btn btn-secondary" onclick="fecharModal()">Cancelar</button>
+            <a href="#" id="confirmarDeleteBtn" class="btn btn-danger">🗑️ Deletar</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ========== FUNÇÃO DE BUSCA ==========
+    function filtrarContatos() {
+        const input = document.getElementById('searchInput');
+        const filter = input.value.toLowerCase().trim();
+        const cards = document.querySelectorAll('.contato-card');
+        let visiveis = 0;
+        
+        // Esconder mensagem de vazio se existir
+        const vazioExistente = document.querySelector('.vazio');
+        if (vazioExistente) {
+            vazioExistente.style.display = 'none';
+        }
+        
+        cards.forEach(card => {
+            const nome = card.dataset.nome || '';
+            const email = card.dataset.email || '';
+            const telefone = card.dataset.telefone || '';
+            
+            const matches = filter === '' || 
+                nome.includes(filter) || 
+                email.includes(filter) || 
+                telefone.includes(filter);
+            
+            if (matches) {
+                card.style.display = 'block';
+                visiveis++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+        
+        // Atualizar contador
+        document.getElementById('totalContatos').textContent = visiveis;
+        
+        // Mostrar mensagem se nenhum resultado
+        const lista = document.getElementById('listaContatos');
+        let semResultados = lista.querySelector('.sem-resultados');
+        
+        if (visiveis === 0 && cards.length > 0) {
+            if (!semResultados) {
+                const divSemResultados = document.createElement('div');
+                divSemResultados.className = 'sem-resultados';
+                divSemResultados.innerHTML = `
+                    <div class="emoji">🔍</div>
+                    <h3>Nenhum resultado encontrado</h3>
+                    <p>Tente buscar com outro termo ou limpe a busca.</p>
+                    <button class="btn btn-secondary" onclick="limparBusca()">Limpar Busca</button>
+                `;
+                lista.appendChild(divSemResultados);
+            }
+        } else {
+            if (semResultados) {
+                semResultados.remove();
+            }
+        }
+    }
+    
+    // ========== LIMPAR BUSCA ==========
+    function limparBusca() {
+        document.getElementById('searchInput').value = '';
+        filtrarContatos();
+    }
+    
+    // ========== CONFIRMAR DELETE ==========
+    function confirmarDelete(id, nome) {
+        document.getElementById('contatoNome').textContent = nome;
+        document.getElementById('confirmarDeleteBtn').href = `/contatos/delete/${id}`;
+        document.getElementById('modalDelete').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+    
+    // ========== FECHAR MODAL ==========
+    function fecharModal() {
+        document.getElementById('modalDelete').classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+    
+    // ========== FECHAR MODAL AO CLICAR FORA ==========
+    document.getElementById('modalDelete').addEventListener('click', function(e) {
+        if (e.target === this) {
+            fecharModal();
+        }
+    });
+    
+    // ========== FECHAR MODAL COM ESC ==========
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            fecharModal();
+        }
+    });
+</script>
+
+<%- include('../footer') %>

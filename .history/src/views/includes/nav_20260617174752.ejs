@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Navbar Moderno</title>
+    <!-- Bootstrap 4 CSS -->
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+    <!-- Font Awesome 5 (ícones) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    />
+    <style>
+      /* Reset / Base */
+      body {
+        background-color: #f4f6f9;
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+
+      /* Navbar moderno */
+      .navbar-modern {
+        background: rgba(255, 255, 255, 0.85) !important;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        padding: 0.75rem 1.5rem;
+        transition: all 0.3s ease;
+      }
+
+      .navbar-modern .navbar-brand {
+        font-weight: 700;
+        font-size: 1.5rem;
+        color: #1a1a2e !important;
+        letter-spacing: -0.5px;
+        transition: color 0.2s;
+      }
+
+      .navbar-modern .navbar-brand i {
+        color: #6c63ff;
+        margin-right: 0.5rem;
+      }
+
+      .navbar-modern .navbar-brand:hover {
+        color: #6c63ff !important;
+      }
+
+      /* Links do menu */
+      .navbar-modern .navbar-nav .nav-link {
+        color: #4a4a6a !important;
+        font-weight: 500;
+        font-size: 0.95rem;
+        padding: 0.6rem 1.2rem !important;
+        border-radius: 40px;
+        transition: all 0.25s ease;
+        position: relative;
+        margin: 0 0.15rem;
+      }
+
+      .navbar-modern .navbar-nav .nav-link i {
+        margin-right: 8px;
+        font-size: 0.9rem;
+        color: #6c63ff;
+        transition: transform 0.2s;
+      }
+
+      .navbar-modern .navbar-nav .nav-link:hover {
+        background: rgba(108, 99, 255, 0.08);
+        color: #6c63ff !important;
+        transform: translateY(-1px);
+      }
+
+      .navbar-modern .navbar-nav .nav-link:hover i {
+        transform: scale(1.1);
+      }
+
+      /* Link ativo (estilo "pill") */
+      .navbar-modern .navbar-nav .nav-link.active {
+        background: #6c63ff;
+        color: #fff !important;
+        box-shadow: 0 4px 14px rgba(108, 99, 255, 0.35);
+      }
+
+      .navbar-modern .navbar-nav .nav-link.active i {
+        color: #fff !important;
+      }
+
+      /* Botão toggler (mobile) */
+      .navbar-modern .navbar-toggler {
+        border: none;
+        padding: 0.5rem 0.75rem;
+        border-radius: 40px;
+        background: rgba(108, 99, 255, 0.06);
+        transition: background 0.2s;
+      }
+
+      .navbar-modern .navbar-toggler:hover {
+        background: rgba(108, 99, 255, 0.14);
+      }
+
+      .navbar-modern .navbar-toggler-icon {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(26, 26, 46, 0.8)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+      }
+
+      /* Botão de ação (exemplo: "Entrar") */
+      .navbar-modern .btn-outline-modern {
+        border: 1.5px solid #6c63ff;
+        color: #6c63ff;
+        font-weight: 600;
+        border-radius: 40px;
+        padding: 0.5rem 1.5rem;
+        transition: all 0.25s ease;
+        background: transparent;
+      }
+
+      .navbar-modern .btn-outline-modern:hover {
+        background: #6c63ff;
+        color: #fff;
+        box-shadow: 0 4px 14px rgba(108, 99, 255, 0.35);
+        transform: translateY(-2px);
+      }
+
+      /* Dropdown personalizado (se necessário) */
+      .navbar-modern .dropdown-menu {
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+        padding: 0.5rem;
+        backdrop-filter: blur(8px);
+        background: rgba(255, 255, 255, 0.9);
+      }
+
+      .navbar-modern .dropdown-item {
+        border-radius: 12px;
+        padding: 0.5rem 1.2rem;
+        font-weight: 500;
+        color: #4a4a6a;
+        transition: all 0.15s;
+      }
+
+      .navbar-modern .dropdown-item:hover {
+        background: rgba(108, 99, 255, 0.08);
+        color: #6c63ff;
+      }
+
+      .navbar-modern .dropdown-item i {
+        margin-right: 10px;
+        color: #6c63ff;
+        width: 20px;
+        text-align: center;
+      }
+
+      /* Ajuste para alinhamento no mobile */
+      @media (max-width: 991.98px) {
+        .navbar-modern .navbar-nav .nav-link {
+          padding: 0.6rem 1rem !important;
+          margin: 0.2rem 0;
+        }
+
+        .navbar-modern .navbar-nav .nav-link.active {
+          background: rgba(108, 99, 255, 0.1);
+          color: #6c63ff !important;
+          box-shadow: none;
+        }
+
+        .navbar-modern .navbar-nav .nav-link.active i {
+          color: #6c63ff !important;
+        }
+
+        .navbar-modern .btn-outline-modern {
+          width: 100%;
+          text-align: center;
+          margin-top: 0.5rem;
+        }
+      }
+
+      /* Espaço para o conteúdo (exemplo) */
+      .hero-section {
+        padding: 80px 20px;
+        text-align: center;
+        color: #1a1a2e;
+      }
+      .hero-section h1 {
+        font-weight: 700;
+        font-size: 2.8rem;
+        letter-spacing: -1px;
+      }
+      .hero-section p {
+        font-size: 1.2rem;
+        color: #6a6a8a;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR MODERNO -->
+    <nav class="navbar navbar-expand-lg navbar-modern fixed-top">
+      <div class="container">
+        <!-- Marca -->
+        <a class="navbar-brand" href="#">
+          <i class="fas fa-cube"></i> ModernNav
+        </a>
+
+        <!-- Toggler (mobile) -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-toggle="collapse"
+          data-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Itens do menu -->
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav mr-auto">
+            <li class="nav-item active">
+              <a class="nav-link active" href="#">
+                <i class="fas fa-home"></i> Início
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">
+                <i class="fas fa-compass"></i> Explorar
+              </a>
+            </li>
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="navbarDropdown"
+                role="button"
+                data-toggle="dropdown"
+                aria-haspopup="true"
+                aria-expanded="false"
+              >
+                <i class="fas fa-layer-group"></i> Serviços
+              </a>
+              <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                <a class="dropdown-item" href="#">
+                  <i class="fas fa-code"></i> Desenvolvimento
+                </a>
+                <a class="dropdown-item" href="#">
+                  <i class="fas fa-paint-brush"></i> Design
+                </a>
+                <a class="dropdown-item" href="#">
+                  <i class="fas fa-cloud-upload-alt"></i> Cloud
+                </a>
+              </div>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">
+                <i class="fas fa-envelope"></i> Contato
+              </a>
+            </li>
+          </ul>
+
+          <!-- Ação à direita -->
+          <div class="my-2 my-lg-0">
+            <button class="btn btn-outline-modern">
+              <i class="fas fa-sign-in-alt"></i> Entrar
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Conteúdo de exemplo -->
+    <div class="hero-section" style="margin-top: 90px">
+      <div class="container">
+        <h1>Navbar com estilo moderno</h1>
+        <p>
+          Efeito <strong>glassmorphism</strong>, ícones, animações sutis e
+          design limpo.
+        </p>
+        <p style="font-size: 0.95rem; color: #8a8aaa">
+          <i class="fas fa-arrow-down"></i> Role para ver o efeito
+        </p>
+      </div>
+    </div>
+
+    <!-- Scripts Bootstrap (jQuery + Popper + Bootstrap JS) -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  </body>
+</html>

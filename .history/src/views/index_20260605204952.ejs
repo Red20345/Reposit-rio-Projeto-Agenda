@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GameStore - Sua Loja de Games</title>
+    <link rel="stylesheet" href="Games.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="https://img.icons8.com/color/96/000000/controller.png"
+    />
+  </head>
+  <body>
+    <!-- Cabeçalho -->
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <a href="#" class="logo">
+            <i class="fas fa-gamepad"></i>
+            Game<span>Store</span>
+          </a>
+
+          <nav>
+            <ul class="nav-links">
+              <li>
+                <a href="#" class="nav-link active" data-tab="home"
+                  ><i class="fas fa-home"></i> Início</a
+                >
+              </li>
+              <li>
+                <a href="#" class="nav-link" data-tab="games"
+                  ><i class="fas fa-joystick"></i> Todos Jogos</a
+                >
+              </li>
+              <li>
+                <a href="#" class="nav-link" data-tab="playstation"
+                  ><i class="fab fa-playstation"></i> PlayStation</a
+                >
+              </li>
+              <li>
+                <a href="#" class="nav-link" data-tab="xbox"
+                  ><i class="fab fa-xbox"></i> Xbox</a
+                >
+              </li>
+              <li>
+                <a href="#" class="nav-link" data-tab="nintendo"
+                  ><i class="fas fa-gamepad"></i> Nintendo</a
+                >
+              </li>
+              <li>
+                <a href="#" class="nav-link" data-tab="pc"
+                  ><i class="fas fa-desktop"></i> PC Gaming</a
+                >
+              </li>
+              <li>
+                <a href="#" class="nav-link" data-tab="consoles"
+                  ><i class="fas fa-tv"></i> Consoles</a
+                >
+              </li>
+              <li>
+                <a href="#" class="nav-link" data-tab="accessories"
+                  ><i class="fas fa-headphones"></i> Acessórios</a
+                >
+              </li>
+              <li>
+                <a href="#" class="nav-link" data-tab="cart"
+                  ><i class="fas fa-shopping-cart"></i>
+                  <span class="cart-text">Carrinho</span></a
+                >
+              </li>
+            </ul>
+          </nav>
+
+          <div class="cart-icon" id="cartIcon">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count" id="cartCount">0</span>
+          </div>
+
+          <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Banner principal com imagem diferente -->
+    <section class="banner">
+      <div class="container">
+        <div class="banner-content">
+          <h1>O Universo dos Games em um só lugar!</h1>
+          <p>
+            Mais de 1.000 títulos das principais plataformas: PlayStation, Xbox,
+            Nintendo e PC. Encontre lançamentos, clássicos e ofertas exclusivas.
+          </p>
+          <div class="banner-buttons">
+            <a href="#" class="btn btn-primary" data-tab="playstation"
+              >Ver PlayStation</a
+            >
+            <a href="#" class="btn btn-secondary" data-tab="xbox">Ver Xbox</a>
+            <a href="#" class="btn btn-accent" data-tab="games">Todos Jogos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plataformas em Destaque -->
+    <section class="platforms-showcase">
+      <div class="container">
+        <h2 class="section-title">Navegue por Plataforma</h2>
+        <div class="platforms-grid">
+          <div class="platform-card" data-tab="playstation">
+            <div class="platform-icon">
+              <i class="fab fa-playstation"></i>
+            </div>
+            <h3>PlayStation</h3>
+            <p>Exclusivos e multi-plataforma para PS5 e PS4</p>
+            <span class="game-count">125 jogos</span>
+          </div>
+
+          <div class="platform-card" data-tab="xbox">
+            <div class="platform-icon">
+              <i class="fab fa-xbox"></i>
+            </div>
+            <h3>Xbox</h3>
+            <p>Jogos para Series X|S, Xbox One e Game Pass</p>
+            <span class="game-count">98 jogos</span>
+          </div>
+
+          <div class="platform-card" data-tab="nintendo">
+            <div class="platform-icon">
+              <i class="fas fa-gamepad"></i>
+            </div>
+            <h3>Nintendo</h3>
+            <p>Exclusivos para Switch e clássicos retrô</p>
+            <span class="game-count">76 jogos</span>
+          </div>
+
+          <div class="platform-card" data-tab="pc">
+            <div class="platform-icon">
+              <i class="fas fa-desktop"></i>
+            </div>
+            <h3>PC Gaming</h3>
+            <p>Jogos para Steam, Epic Games e mais</p>
+            <span class="game-count">210 jogos</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conteúdo das abas -->
+    <main class="container">
+      <!-- Aba Início -->
+      <section id="home" class="tab-content active">
+        <h2 class="section-title">Lançamentos em Destaque</h2>
+
+        <div class="new-releases-slider">
+          <div class="slider-container">
+            <div class="slider-track">
+              <!-- Slider será preenchido via JavaScript -->
+            </div>
+            <button class="slider-btn prev">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="slider-btn next">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="promo-banner">
+          <div class="promo-content">
+            <h3><i class="fas fa-bolt"></i> Promoção Relâmpago!</h3>
+            <p>
+              Ofertas especiais por tempo limitado. Aproveite descontos de até
+              60% em jogos selecionados.
+            </p>
+            <div id="countdown">
+              <div class="countdown-item">
+                <span id="hours">00</span>
+                <small>Horas</small>
+              </div>
+              <div class="countdown-item">
+                <span id="minutes">00</span>
+                <small>Minutos</small>
+              </div>
+              <div class="countdown-item">
+                <span id="seconds">00</span>
+                <small>Segundos</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="section-title">Mais Vendidos</h2>
+        <div class="games-grid" id="topSellersGrid">
+          <!-- Jogos mais vendidos serão carregados via JavaScript -->
+        </div>
+      </section>
+
+      <!-- Aba Todos os Jogos -->
+      <section id="games" class="tab-content">
+        <h2 class="section-title">Catálogo Completo de Jogos</h2>
+
+        <div class="search-sort">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input
+              type="text"
+              id="gameSearch"
+              placeholder="Buscar jogos por nome..."
+            />
+          </div>
+          <div class="sort-box">
+            <select id="sortGames">
+              <option value="name">Ordenar por: Nome</option>
+              <option value="price-low">Preço: Menor para maior</option>
+              <option value="price-high">Preço: Maior para menor</option>
+              <option value="popularity">Mais populares</option>
+              <option value="release">Lançamento recente</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="action">Ação</button>
+          <button class="filter-btn" data-filter="rpg">RPG</button>
+          <button class="filter-btn" data-filter="fps">FPS</button>
+          <button class="filter-btn" data-filter="sports">Esportes</button>
+          <button class="filter-btn" data-filter="adventure">Aventura</button>
+          <button class="filter-btn" data-filter="racing">Corrida</button>
+          <button class="filter-btn" data-filter="strategy">Estratégia</button>
+          <button class="filter-btn" data-filter="horror">Terror</button>
+          <button class="filter-btn" data-filter="indie">Indie</button>
+        </div>
+
+        <div class="games-grid" id="allGamesGrid">
+          <!-- Todos os jogos serão carregados via JavaScript -->
+        </div>
+
+        <div class="load-more-container">
+          <button class="btn btn-secondary" id="loadMoreGames">
+            Carregar Mais Jogos
+          </button>
+        </div>
+      </section>
+
+      <!-- Aba PlayStation -->
+      <section id="playstation" class="tab-content">
+        <div class="platform-header">
+          <div class="platform-logo">
+            <i class="fab fa-playstation"></i>
+            <h2>PlayStation Games</h2>
+          </div>
+          <p>
+            Os melhores jogos para PlayStation 5 e PlayStation 4, incluindo os
+            exclusivos que só você encontra aqui.
+          </p>
+        </div>
+
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="exclusive">Exclusivos</button>
+          <button class="filter-btn" data-filter="ps5">PS5</button>
+          <button class="filter-btn" data-filter="ps4">PS4</button>
+          <button class="filter-btn" data-filter="vr">PS VR2</button>
+        </div>
+
+        <div class="games-grid" id="playstationGrid">
+          <!-- Jogos PlayStation serão carregados via JavaScript -->
+        </div>
+      </section>
+
+      <!-- Aba Xbox -->
+      <section id="xbox" class="tab-content">
+        <div class="platform-header">
+          <div class="platform-logo">
+            <i class="fab fa-xbox"></i>
+            <h2>Xbox Games</h2>
+          </div>
+          <p>
+            Jogos para Xbox Series X|S, Xbox One e otimizados para Game Pass.
+            Aproveite o poder do Xbox.
+          </p>
+        </div>
+
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="exclusive">Exclusivos</button>
+          <button class="filter-btn" data-filter="series-x">Series X|S</button>
+          <button class="filter-btn" data-filter="xbox-one">Xbox One</button>
+          <button class="filter-btn" data-filter="gamepass">Game Pass</button>
+        </div>
+
+        <div class="games-grid" id="xboxGrid">
+          <!-- Jogos Xbox serão carregados via JavaScript -->
+        </div>
+      </section>
+
+      <!-- Aba Nintendo -->
+      <section id="nintendo" class="tab-content">
+        <div class="platform-header">
+          <div class="platform-logo">
+            <i class="fas fa-gamepad"></i>
+            <h2>Nintendo Games</h2>
+          </div>
+          <p>
+            Os encantadores exclusivos da Nintendo para Switch e clássicos que
+            marcaram gerações.
+          </p>
+        </div>
+
+        <div class="games-grid" id="nintendoGrid">
+          <!-- Jogos Nintendo serão carregados via JavaScript -->
+        </div>
+      </section>
+
+      <!-- Aba PC Gaming -->
+      <section id="pc" class="tab-content">
+        <div class="platform-header">
+          <div class="platform-logo">
+            <i class="fas fa-desktop"></i>
+            <h2>PC Gaming</h2>
+          </div>
+          <p>
+            Jogos para PC com as melhores configurações, mods e performance.
+            Steam, Epic Games e mais.
+          </p>
+        </div>
+
+        <div class="games-grid" id="pcGrid">
+          <!-- Jogos PC serão carregados via JavaScript -->
+        </div>
+      </section>
+
+      <!-- Aba Consoles -->
+      <section id="consoles" class="tab-content">
+        <h2 class="section-title">Consoles e Hardware</h2>
+
+        <div class="consoles-grid">
+          <!-- Consoles serão carregados via JavaScript -->
+        </div>
+      </section>
+
+      <!-- Aba Acessórios -->
+      <section id="accessories" class="tab-content">
+        <h2 class="section-title">Acessórios para Gaming</h2>
+
+        <div class="accessories-grid">
+          <!-- Acessórios serão carregados via JavaScript -->
+        </div>
+      </section>
+
+      <!-- Aba Carrinho -->
+      <section id="cart" class="tab-content">
+        <h2 class="section-title">Seu Carrinho de Compras</h2>
+
+        <div class="cart-container">
+          <div class="cart-items" id="cartItems">
+            <!-- Itens do carrinho serão carregados aqui -->
+            <div class="empty-cart">
+              <i class="fas fa-shopping-cart"></i>
+              <h3>Seu carrinho está vazio</h3>
+              <p>Adicione itens para continuar</p>
+              <a href="#" class="btn btn-primary" data-tab="games"
+                >Explorar Jogos</a
+              >
+            </div>
+          </div>
+
+          <div class="cart-summary">
+            <h3>Resumo do Pedido</h3>
+            <div class="summary-details">
+              <div class="summary-row">
+                <span>Subtotal (<span id="itemCount">0</span> itens):</span>
+                <span id="subtotal">R$ 0,00</span>
+              </div>
+              <div class="summary-row">
+                <span>Frete:</span>
+                <span id="shipping">R$ 0,00</span>
+              </div>
+              <div class="summary-row">
+                <span>Desconto:</span>
+                <span id="discount">- R$ 0,00</span>
+              </div>
+              <div class="summary-row total">
+                <span>Total:</span>
+                <span id="total">R$ 0,00</span>
+              </div>
+            </div>
+            <div class="coupon-section">
+              <input
+                type="text"
+                id="couponCode"
+                placeholder="Código promocional"
+              />
+              <button class="btn btn-small" id="applyCoupon">Aplicar</button>
+            </div>
+            <button class="btn btn-primary btn-block" id="checkoutBtn">
+              Finalizar Compra
+            </button>
+            <button class="btn btn-secondary btn-block" id="clearCartBtn">
+              Limpar Carrinho
+            </button>
+            <p class="secure-checkout">
+              <i class="fas fa-lock"></i> Checkout seguro • 7 dias para
+              devolução
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+      <div class="container">
+        <div class="newsletter-content">
+          <h3>
+            <i class="fas fa-paper-plane"></i> Fique por dentro das novidades
+          </h3>
+          <p>
+            Receba ofertas exclusivas, lançamentos e dicas de games no seu
+            e-mail.
+          </p>
+          <div class="newsletter-form">
+            <input
+              type="email"
+              placeholder="Seu melhor e-mail"
+              id="newsletterEmail"
+            />
+            <button class="btn btn-primary" id="subscribeBtn">
+              Inscrever-se
+            </button>
+          </div>
+          <p class="newsletter-note">
+            Ao se inscrever, você concorda com nossa
+            <a href="#">Política de Privacidade</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>GameStore</h3>
+            <p>
+              A maior loja de games do Brasil, com os melhores preços e
+              lançamentos.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+              <a href="#"><i class="fab fa-discord"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-section">
+            <h3>Plataformas</h3>
+            <ul>
+              <li><a href="#" data-tab="playstation">PlayStation</a></li>
+              <li><a href="#" data-tab="xbox">Xbox</a></li>
+              <li><a href="#" data-tab="nintendo">Nintendo</a></li>
+              <li><a href="#" data-tab="pc">PC Gaming</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h3>Suporte</h3>
+            <ul>
+              <li><a href="#">Central de Ajuda</a></li>
+              <li><a href="#">Política de Trocas</a></li>
+              <li><a href="#">Política de Privacidade</a></li>
+              <li><a href="#">Termos de Uso</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h3>Pagamento</h3>
+            <div class="payment-methods">
+              <i class="fab fa-cc-visa" title="Visa"></i>
+              <i class="fab fa-cc-mastercard" title="Mastercard"></i>
+              <i class="fab fa-cc-amex" title="American Express"></i>
+              <i class="fab fa-cc-paypal" title="PayPal"></i>
+              <i class="fab fa-pix" title="PIX"></i>
+            </div>
+            <div class="contact-info">
+              <p><i class="fas fa-phone"></i> (11) 9999-9999</p>
+              <p><i class="fas fa-envelope"></i> contato@gamestore.com.br</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            &copy; 2023 GameStore. Todos os direitos reservados. | CNPJ:
+            12.345.678/0001-99
+          </p>
+          <p class="age-rating">
+            <i class="fas fa-exclamation-triangle"></i> Classificação indicativa
+            não recomendada para menores de 18 anos
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal de confirmação -->
+    <div class="modal" id="confirmationModal">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div class="modal-icon">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <h3 id="modalTitle">Item Adicionado!</h3>
+        <p id="modalMessage">
+          O produto foi adicionado ao seu carrinho com sucesso.
+        </p>
+        <div class="modal-buttons">
+          <button class="btn btn-secondary" id="continueShopping">
+            Continuar Comprando
+          </button>
+          <button class="btn btn-primary" id="goToCart">Ver Carrinho</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal de produto -->
+    <div class="modal product-modal" id="productModal">
+      <div class="modal-content product-modal-content">
+        <span class="close-modal">&times;</span>
+        <div class="product-modal-body" id="productModalBody">
+          <!-- Conteúdo do modal será preenchido via JavaScript -->
+        </div>
+      </div>
+    </div>
+
+    <script src="Game.js"></script>
+  </body>
+</html>

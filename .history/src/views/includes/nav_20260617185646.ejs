@@ -1,0 +1,62 @@
+<header class="header-agenda">
+  <div class="container">
+    <a href="/" class="logo">
+      <i class="fas fa-calendar-check"></i>
+      <div>Minha<span>Agenda</span></div>
+    </a>
+
+    <button class="menu-toggle" onclick="toggleMenu()">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <ul class="menu" id="menuNav">
+      <li>
+        <a href="/" class="<%= currentPage === 'home' ? 'active' : '' %>">
+          <i class="fas fa-home"></i> Início
+        </a>
+      </li>
+      <li>
+        <a
+          href="/contatos"
+          class="<%= currentPage === 'contatos' ? 'active' : '' %>"
+        >
+          <i class="fas fa-address-book"></i> Contatos
+        </a>
+      </li>
+      <li>
+        <a
+          href="/compromissos"
+          class="<%= currentPage === 'compromissos' ? 'active' : '' %>"
+        >
+          <i class="fas fa-calendar-day"></i> Compromissos
+          <span class="badge-count">3</span>
+        </a>
+      </li>
+      <li>
+        <a
+          href="/configuracoes"
+          class="<%= currentPage === 'configuracoes' ? 'active' : '' %>"
+        >
+          <i class="fas fa-cog"></i> Configurações
+        </a>
+      </li>
+      <li style="margin-left: 10px">
+        <div class="avatar">JD</div>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  function toggleMenu() {
+    document.getElementById("menuNav").classList.toggle("open");
+  }
+
+  document.querySelectorAll(".menu a").forEach((link) => {
+    link.addEventListener("click", function () {
+      if (window.innerWidth <= 992) {
+        document.getElementById("menuNav").classList.remove("open");
+      }
+    });
+  });
+</script>
