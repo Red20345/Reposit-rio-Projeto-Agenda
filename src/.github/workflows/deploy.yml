@@ -1,0 +1,150 @@
+name: 🚀 Deploy para Servidor Windows
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch: # Permite execução manual
+
+env:
+  PROJECT_NAME: projeto-agenda
+  PROJECT_PORT: 3002
+  NGINX_PORT: 80
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+      # 1. Checkout do código
+      - name: 📥 Checkout do código
+        uses: actions/checkout@v4
+
+      # 2. Configurar Node.js
+      - name: 🔧 Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      # 3. Instalar dependências
+      - name: 📦 Instalar dependências
+        run: npm ci
+
+      # 4. Build do projeto (se necessário)
+      - name: 🏗️ Build do projeto
+        run: |
+          npm run build || echo "⚠️  Build não configurado"
+
+      # 5. Deploy via SSH
+      - name: 🚀 Deploy para servidor Windows
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            Write-Host "🚀 Iniciando deploy..." -ForegroundColor Green
+            
+            # Entrar no diretório do projeto
+            $projectPath = "C:\apps\${{ env.PROJECT_NAME }}"
+            if (-not (Test-Path $projectPath)) {
+                Write-Host "📁 Criando diretório do projeto..."
+                New-Item -ItemType Directory -Path $projectPath -Force
+            }
+            Set-Location $projectPath
+            
+            # Atualizar código
+            Write-Host "📥 Atualizando código..."
+            git pull origin main
+            
+            # Instalar dependências
+            Write-Host "📦 Instalando dependências..."
+            npm install --production
+            
+            # Build do frontend
+            Write-Host "🏗️  Buildando frontend..."
+            npm run build
+            
+            # Reiniciar aplicação com PM2
+            Write-Host "🔄 Reiniciando aplicação..."
+            pm2 restart ${{ env.PROJECT_NAME }} || pm2 start server.js --name "${{ env.PROJECT_NAME }}" -- --port ${{ env.PROJECT_PORT }}
+            pm2 save
+            
+            # Verificar se a aplicação está rodando
+            $appRunning = pm2 list | Select-String "${{ env.PROJECT_NAME }}"
+            if ($appRunning) {
+                Write-Host "✅ Aplicação rodando com sucesso!" -ForegroundColor Green
+            } else {
+                Write-Host "❌ Erro ao iniciar aplicação" -ForegroundColor Red
+                exit 1
+            }
+            
+            # Configurar NGINX (primeira execução)
+            $nginxConfPath = "C:\nginx\vhosts\${{ env.PROJECT_NAME }}.conf"
+            if (-not (Test-Path $nginxConfPath)) {
+                Write-Host "⚙️  Configurando NGINX pela primeira vez..."
+                
+                # Criar configuração do virtual host
+                @"
+        server {
+            listen ${{ env.NGINX_PORT }};
+            server_name ${{ secrets.SERVER_HOST }};
+
+            access_log logs/${{ env.PROJECT_NAME }}.access.log;
+            error_log logs/${{ env.PROJECT_NAME }}.error.log;
+
+            # Arquivos estáticos
+            location /assets/ {
+                alias $projectPath/public/assets/;
+                expires 1y;
+                add_header Cache-Control "public, immutable";
+                access_log off;
+            }
+
+            # Proxy reverso
+            location / {
+                proxy_pass http://localhost:${{ env.PROJECT_PORT }};
+                proxy_http_version 1.1;
+                proxy_set_header Upgrade `$http_upgrade;
+                proxy_set_header Connection 'upgrade';
+                proxy_set_header Host `$host;
+                proxy_set_header X-Real-IP `$remote_addr;
+                proxy_set_header X-Forwarded-For `$proxy_add_x_forwarded_for;
+                proxy_set_header X-Forwarded-Proto `$scheme;
+                proxy_cache_bypass `$http_upgrade;
+                
+                # Desabilitar cache em desenvolvimento
+                add_header Cache-Control "no-cache, no-store, must-revalidate";
+                add_header Pragma "no-cache";
+                add_header Expires 0;
+            }
+
+            error_page 404 /404.html;
+            location = /404.html {
+                root $projectPath/public;
+                internal;
+            }
+        }
+        "@ | Out-File -FilePath $nginxConfPath -Encoding UTF8
+                
+                # Testar configuração
+                Write-Host "🧪 Testando configuração do NGINX..."
+                C:\nginx\nginx.exe -t
+                
+                if ($LASTEXITCODE -eq 0) {
+                    Write-Host "✅ Configuração NGINX válida!" -ForegroundColor Green
+                    # Recarregar NGINX
+                    C:\nginx\nginx.exe -s reload
+                    Write-Host "🔄 NGINX recarregado com sucesso!" -ForegroundColor Green
+                } else {
+                    Write-Host "❌ Configuração NGINX inválida!" -ForegroundColor Red
+                    exit 1
+                }
+            } else {
+                # Apenas recarregar se a configuração mudou
+                Write-Host "🔄 Recarregando NGINX..."
+                C:\nginx\nginx.exe -s reload
+            }
+            
+            Write-Host "✅ Deploy concluído com sucesso!" -ForegroundColor Green
+            Write-Host "🌐 Acesse: http://${{ secrets.SERVER_HOST }}" -ForegroundColor Cyan

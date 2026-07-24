@@ -1,0 +1,18 @@
+{
+    "sourceFile": "src/.github/workflows/.vscode/tasks.json",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1784933164415,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1784933164414,
+            "name": "Commit-0",
+            "content": "{\n  \"version\": \"2.0.0\",\n  \"tasks\": [\n    {\n      \"label\": \"Deploy: GitHub Actions\",\n      \"type\": \"shell\",\n      \"command\": \"gh workflow run deploy.yml\",\n      \"group\": \"build\",\n      \"presentation\": {\n        \"echo\": true,\n        \"reveal\": \"always\",\n        \"focus\": true,\n        \"panel\": \"dedicated\"\n      }\n    },\n    {\n      \"label\": \"Deploy: Check Status\",\n      \"type\": \"shell\",\n      \"command\": \"gh run list --limit 5\",\n      \"group\": \"test\",\n      \"presentation\": {\n        \"echo\": true,\n        \"reveal\": \"always\",\n        \"focus\": false,\n        \"panel\": \"dedicated\"\n      }\n    },\n    {\n      \"label\": \"Deploy: Watch Logs\",\n      \"type\": \"shell\",\n      \"command\": \"gh run watch\",\n      \"group\": \"test\",\n      \"presentation\": {\n        \"echo\": true,\n        \"reveal\": \"always\",\n        \"focus\": true,\n        \"panel\": \"dedicated\"\n      }\n    }\n  ]\n}"
+        }
+    ]
+}

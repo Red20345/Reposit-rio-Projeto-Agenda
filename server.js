@@ -513,11 +513,12 @@ app.use((req, res) => {
 // INICIANDO SERVIDOR
 // ============================================
 app.on("pronto", () => {
-  const PORT = 3001;
+  const PORT = 3002;
   app.listen(PORT, () => {
     console.log("=".repeat(50));
     console.log("🚀 SERVIDOR INICIADO COM SUCESSO!");
-    console.log(`📡 URL: http://localhost:${PORT}`);
+    console.log(`📡 URL: http://localhost:3002
+`);
     console.log(`🌐 Ambiente: ${process.env.NODE_ENV || "development"}`);
     console.log("=".repeat(50));
     console.log("📌 FUNCIONALIDADES DISPONÍVEIS:");
